@@ -7,7 +7,7 @@
   <title>Yayasan Amanah Mutiara Insan - Profesional & Transparan</title>
   <meta name="description"
     content="Lembaga sosial dan kemanusiaan yang mengelola donasi secara profesional, transparan, dan amanah." />
-  <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link href="./src/output.css" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,9 +22,7 @@
   <nav id="home" class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
     <div class="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <div
-          class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold italic text-xl">
-          A</div>
+        <img src="./assets/logo_yayasan.png" alt="Logo Yayasan Amanah Mutiara Insan" class="h-10 w-auto object-cover">
         <span class="font-extrabold text-lg md:text-xl tracking-tight uppercase text-emerald-800">
           Amanah<span class="text-orange-600">Mutiara</span>
         </span>
@@ -105,7 +103,7 @@
             Menghadirkan <span class="text-emerald-600">Harapan Nyata.</span></h1>
           <p class="text-slate-600 text-base md:text-lg mb-6 md:mb-8 leading-relaxed">Setiap amanah yang Anda titipkan
             kami kelola secara profesional untuk menghadirkan perubahan bagi anak yatim dan dhuafa.</p>
-          <div class="flex flex-col sm:flex-row gap-4">
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
             <a href="#donasi"
               class="bg-orange-600 hover:bg-orange-700 text-white text-center font-bold px-8 py-4 rounded-xl transition-all shadow-lg shadow-orange-200">Donasi
               Sekarang</a>
@@ -113,6 +111,8 @@
               class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-center font-bold px-8 py-4 rounded-xl transition-all">Lihat
               Program</a>
           </div>
+
+
         </div>
       </div>
     </div>
@@ -121,30 +121,30 @@
   <section class="max-w-6xl mx-auto px-6 -mt-10 md:-mt-16 relative z-20">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
       <div
-        class="bg-white p-6 md:p-8 rounded-2xl shadow-lg shadow-gray-300 border border-emerald-50 flex items-center gap-5">
+        class="bg-white p-6 md:p-8 rounded-2xl shadow-xl shadow-gray-200 border border-gray-100 flex items-center gap-5">
         <div class="w-12 h-12 shrink-0 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600"><i
             data-lucide="shield-check"></i></div>
         <div>
           <h3 class="font-bold text-slate-900">Transparansi Laporan</h3>
-          <p class="text-xs text-slate-500">Audit rutin & akuntabel</p>
+          <p class="text-sm mt-1 text-slate-500">Audit rutin & akuntabel</p>
         </div>
       </div>
       <div
-        class="bg-white p-6 md:p-8 rounded-2xl shadow-lg shadow-gray-300 border border-emerald-50 flex items-center gap-5">
+        class="bg-white p-6 md:p-8 rounded-2xl shadow-xl shadow-gray-200 border border-gray-100 flex items-center gap-5">
         <div class="w-12 h-12 shrink-0 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600"><i
             data-lucide="trending-up"></i></div>
         <div>
           <h3 class="font-bold text-slate-900">Program Berkelanjutan</h3>
-          <p class="text-xs text-slate-500">Dampak jangka panjang</p>
+          <p class="text-sm mt-1 text-slate-500">Dampak jangka panjang</p>
         </div>
       </div>
       <div
-        class="bg-white p-6 md:p-8 rounded-2xl shadow-lg shadow-gray-300 border border-emerald-50 flex items-center gap-5">
+        class="bg-white p-6 md:p-8 rounded-2xl shadow-xl shadow-gray-200 border border-gray-100 flex items-center gap-5">
         <div class="w-12 h-12 shrink-0 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600"><i
             data-lucide="hand-heart"></i></div>
         <div>
           <h3 class="font-bold text-slate-900">Amanah & Terpercaya</h3>
-          <p class="text-xs text-slate-500">Izin resmi yayasan</p>
+          <p class="text-sm mt-1 text-slate-500">Izin resmi yayasan</p>
         </div>
       </div>
     </div>
@@ -198,9 +198,14 @@
               <span class="font-bold">Legalitas Yayasan</span><i data-lucide="chevron-down"
                 class="w-5 h-5 chevron-icon"></i>
             </div>
-            <div class="accordion-content px-5 text-sm leading-relaxed text-slate-600">Terdaftar secara resmi di
-              Kemenkumham RI dengan Akta Notaris dan Izin Operasional Dinas Sosial sebagai Lembaga Kesejahteraan Sosial
-              (LKS) yang sah dan diakui negara.</div>
+            <div class="accordion-content px-5 pb-5 text-sm leading-relaxed text-slate-600">
+              <ul class="space-y-2">
+                <li><strong>Notaris:</strong> Danang Setiadi, S.H.MM.Kn</li>
+                <li><strong>Akta Notaris:</strong> No AHU-00288.01 Tahun 2016 (26 April 2016)</li>
+                <li><strong>Kep. MENKUMHAM RI:</strong> No AHU-0017169.AH.01.04.Tahun 2016</li>
+                <li><strong>NPWP:</strong> 91.856.277.8-416.000</li>
+              </ul>
+            </div>
           </div>
         </div>
         <a href="https://wa.me/6285882235171"
@@ -242,7 +247,7 @@
           </button>
         </div>
         <div
-          class="lg:col-span-8 bg-white rounded-[32px] overflow-hidden shadow-2xl border border-slate-100 min-h-[450px]">
+          class="lg:col-span-8 bg-white rounded-4xl overflow-hidden shadow-2xl shadow-gray-200 border border-slate-100 min-h-112.5">
           <div id="program-content"
             class="flex flex-col md:grid md:grid-cols-2 h-full transition-all duration-500 opacity-100">
             <div class="p-8 lg:p-12 flex flex-col justify-center order-2 md:order-1">
@@ -337,35 +342,237 @@
     </div>
   </section>
 
-  <div id="gallery-modal"
-    class="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-sm hidden flex-col items-center justify-center p-4">
-    <button onclick="closeGallery()"
-      class="absolute top-6 right-6 text-white/70 hover:text-white transition-colors cursor-pointer z-10001">
-      <i data-lucide="x" class="w-10 h-10"></i>
-    </button>
+  <section id="ulasan" class="py-20 bg-slate-50 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 mb-12 text-center">
+      <span class="text-orange-600 font-bold text-sm tracking-widest uppercase mb-2 block">Kata Mereka</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Apa Kata Donatur?</h2>
+      <p class="text-slate-500 mt-4">Ulasan jujur dari Google Maps tentang Yayasan Amanah Mutiara Insan (YAMIN)</p>
+    </div>
 
-    <div class="relative w-full max-w-5xl flex items-center justify-center">
-      <button onclick="prevImage()"
-        class="absolute left-0 md:-left-20 text-white p-2 hover:bg-white/10 rounded-full transition-all z-10">
-        <i data-lucide="chevron-left" class="w-12 h-12"></i>
-      </button>
+    <!-- Marquee Container -->
+    <div class="relative w-full">
+      <div class="flex animate-marquee gap-6 px-6">
+        <!-- Review Card Template -->
+        <div
+          class="max-w-sm h-auto aspect-video bg-white p-6 pb-0 rounded-2xl shadow-xl shadow-gray-200 border border-slate-100 flex flex-col gap-4 shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-700 font-bold text-sm">
+                AF</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Ahmad Fauzi</h4>
+                <p class="text-sm text-slate-400 font-medium">2 bulan yang lalu</p>
+              </div>
+            </div>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Google_Maps_icon_%282020%29.svg/1200px-Google_Maps_icon_%282020%29.svg.png"
+              class="w-4 h-6 opacity-40">
+          </div>
+          <div class="flex gap-0.5">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-wrap text-sm line-clamp-2">"Alhamdulillah, yayasannya sangat amanah. Pengurusnya
+            ramah dan transparan dalam pengelolaan donasi. Semoga berkah selalu."</p>
+        </div>
 
-      <div class="w-full max-h-[75vh] flex items-center justify-center overflow-hidden">
-        <img id="modal-image" src=""
-          class="max-w-full max-h-[75vh] object-contain rounded-4xl shadow-2xl transition-all duration-300" />
+        <div
+          class="max-w-sm h-auto aspect-video bg-white p-6 pb-0 rounded-2xl shadow-xl shadow-gray-200 border border-slate-100 flex flex-col gap-4 shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-700 font-bold text-sm">
+                SN</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm mt-2">Siti Nurhaliza</h4>
+                <p class="text-sm text-slate-400 font-medium">3 minggu yang lalu</p>
+              </div>
+            </div>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Google_Maps_icon_%282020%29.svg/1200px-Google_Maps_icon_%282020%29.svg.png"
+              class="w-4 h-6 opacity-40">
+          </div>
+          <div class="flex gap-0.5">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-wrap text-sm line-clamp-2">"Tempat yang nyaman untuk berbagi. Program-programnya
+            jelas dan tepat sasaran untuk anak-anak yatim."</p>
+        </div>
+
+        <div
+          class="max-w-sm h-auto aspect-video bg-white p-6 pb-0 rounded-2xl shadow-xl shadow-gray-200 border border-slate-100 flex flex-col gap-4 shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-bold text-sm">
+                BS</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Budi Santoso</h4>
+                <p class="text-sm text-slate-400 font-medium">1 bulan yang lalu</p>
+              </div>
+            </div>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Google_Maps_icon_%282020%29.svg/1200px-Google_Maps_icon_%282020%29.svg.png"
+              class="w-4 h-6 opacity-40">
+          </div>
+          <div class="flex gap-0.5">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-wrap text-sm line-clamp-2">"Luar biasa kegiatannya. Anak-anak binaannya ceria dan
+            terdidik dengan baik. Maju terus YAMIN!"</p>
+        </div>
+
+        <div
+          class="max-w-sm h-auto aspect-video bg-white p-6 pb-0 rounded-2xl shadow-xl shadow-gray-200 border border-slate-100 flex flex-col gap-4 shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-700 font-bold text-sm">
+                RW</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Rina Wati</h4>
+                <p class="text-sm text-slate-400 font-medium">5 hari yang lalu</p>
+              </div>
+            </div>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Google_Maps_icon_%282020%29.svg/1200px-Google_Maps_icon_%282020%29.svg.png"
+              class="w-4 h-6 opacity-40">
+          </div>
+          <div class="flex gap-0.5">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-wrap text-sm line-clamp-2">"Sangat transparan laporannya. Kita jadi tenang menitipkan
+            donasi di sini. Sukses terus."</p>
+        </div>
+
+        <!-- Duplicated Cards for Seamless Loop -->
+        <div
+          class="max-w-sm h-auto aspect-video bg-white p-6 pb-0 rounded-2xl shadow-xl shadow-gray-200 border border-slate-100 flex flex-col gap-4 shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-700 font-bold text-sm">
+                AF</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Ahmad Fauzi</h4>
+                <p class="text-sm text-slate-400 font-medium">2 bulan yang lalu</p>
+              </div>
+            </div>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Google_Maps_icon_%282020%29.svg/1200px-Google_Maps_icon_%282020%29.svg.png"
+              class="w-4 h-6 opacity-40">
+          </div>
+          <div class="flex gap-0.5">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-wrap text-sm line-clamp-2">"Alhamdulillah, yayasannya sangat amanah. Pengurusnya
+            ramah dan transparan dalam pengelolaan donasi. Semoga berkah selalu."</p>
+        </div>
+
+        <div
+          class="max-w-sm h-auto aspect-video bg-white p-6 pb-0 rounded-2xl shadow-xl shadow-gray-200 border border-slate-100 flex flex-col gap-4 shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-700 font-bold text-sm">
+                SN</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Siti Nurhaliza</h4>
+                <p class="text-sm text-slate-400 font-medium">3 minggu yang lalu</p>
+              </div>
+            </div>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Google_Maps_icon_%282020%29.svg/1200px-Google_Maps_icon_%282020%29.svg.png"
+              class="w-4 h-6 opacity-40">
+          </div>
+          <div class="flex gap-0.5">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-wrap text-sm line-clamp-2">"Tempat yang nyaman untuk berbagi. Program-programnya
+            jelas dan tepat sasaran untuk anak-anak yatim."</p>
+        </div>
+
+        <div
+          class="max-w-sm h-auto aspect-video bg-white p-6 pb-0 rounded-2xl shadow-xl shadow-gray-200 border border-slate-100 flex flex-col gap-4 shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-bold text-sm">
+                BS</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Budi Santoso</h4>
+                <p class="text-sm text-slate-400 font-medium">1 bulan yang lalu</p>
+              </div>
+            </div>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Google_Maps_icon_%282020%29.svg/1200px-Google_Maps_icon_%282020%29.svg.png"
+              class="w-4 h-6 opacity-40">
+          </div>
+          <div class="flex gap-0.5">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-wrap text-sm line-clamp-2">"Luar biasa kegiatannya. Anak-anak binaannya ceria dan
+            terdidik dengan baik. Maju terus YAMIN!"</p>
+        </div>
+
+        <div
+          class="max-w-sm h-auto aspect-video bg-white p-6 pb-0 rounded-2xl shadow-xl shadow-gray-200 border border-slate-100 flex flex-col gap-4 shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-700 font-bold text-sm">
+                RW</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Rina Wati</h4>
+                <p class="text-sm text-slate-400 font-medium">5 hari yang lalu</p>
+              </div>
+            </div>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Google_Maps_icon_%282020%29.svg/1200px-Google_Maps_icon_%282020%29.svg.png"
+              class="w-4 h-6 opacity-40">
+          </div>
+          <div class="flex gap-0.5">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-yellow-400 text-yellow-400"></i>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-wrap text-sm line-clamp-2">"Sangat transparan laporannya. Kita jadi tenang menitipkan
+            donasi di sini. Sukses terus."</p>
+        </div>
+
       </div>
-
-      <button onclick="nextImage()"
-        class="absolute right-0 md:-right-20 text-white p-2 hover:bg-white/10 rounded-full transition-all z-10">
-        <i data-lucide="chevron-right" class="w-12 h-12"></i>
-      </button>
     </div>
-
-    <div class="mt-8 text-center">
-      <h5 id="modal-title" class="text-white font-bold text-2xl"></h5>
-      <p id="modal-counter" class="text-white/50 text-sm mt-2 tracking-widest"></p>
-    </div>
-  </div>
+  </section>
 
   <section id="donasi" class="py-20 md:py-32 bg-white">
     <div class="max-w-7xl mx-auto px-4 md:px-6">
@@ -375,30 +582,25 @@
           <h2 class="text-3xl md:text-4xl font-extrabold mb-6">Salurkan Donasi Terbaik Anda</h2>
           <p class="text-emerald-100 mb-8 md:mb-16 text-base md:text-lg">Pilih salah satu rekening resmi yayasan di
             bawah ini. Setelah transfer, silakan konfirmasi melalui WhatsApp.</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-12 mb-8 md:mb-12 overflow-visible">
-
+          <div class="w-full max-w-[480px] mx-auto mb-12 relative group z-0">
+            <!-- Background Lighting Decoration -->
             <div
-              class="inline-block w-full bg-gray-100 p-6 md:p-8 rounded-3xl border border-white/30 text-left -rotate-6 shadow-xl ring-1 ring-black/5">
-              <div class="flex justify-between items-start mb-4">
-                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Bank BRI</span>
-                <i data-lucide="credit-card" class="w-5 h-5 text-emerald-700"></i>
-              </div>
-              <p class="text-xl text-gray-800 md:text-2xl font-bold tracking-wider mb-2">0438 0100 4922 538</p>
-              <p class="text-xs text-black opacity-70">a.n Yayasan Amanah Mutiara Insan</p>
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-white/5 rounded-full blur-3xl -z-10 pointer-events-none">
+            </div>
+            <div
+              class="absolute -top-10 -right-10 w-48 h-48 bg-orange-500/30 rounded-full blur-3xl -z-10 animate-pulse">
+            </div>
+            <div
+              class="absolute -bottom-10 -left-10 w-48 h-48 bg-emerald-400/30 rounded-full blur-3xl -z-10 animate-pulse delay-700">
             </div>
 
-            <div
-              class="inline-block w-full bg-gray-100 p-6 md:p-8 rounded-3xl border border-white/30 text-left rotate-6 shadow-xl ring-1 ring-black/5">
-              <div class="flex justify-between items-start mb-4">
-                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Bank Mandiri</span>
-                <i data-lucide="credit-card" class="w-5 h-5 text-emerald-700"></i>
-              </div>
-              <p class="text-xl text-gray-800 md:text-2xl font-bold tracking-wider mb-2">165 000 175 299 8</p>
-              <p class="text-xs text-black opacity-70">a.n Yayasan Amanah Mutiara Insan</p>
+            <!-- Card Image Asset -->
+            <div class="relative z-10 transition-transform duration-500 hover:scale-[1.02] hover:rotate-1">
+              <img src="assets/kartu_mandiri_3d_yamin_no_bg_cropped.png"
+                alt="Kartu Rekening Mandiri Yayasan Amanah Mutiara Insan"
+                class="w-full h-auto drop-shadow-2xl rounded-2xl scale-150">
             </div>
-
           </div>
-
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://wa.me/6285882235171?text=Halo%20Admin%2C%20saya%20ingin%20KONFIRMASI%20DONASI%0A%0ANama%3A%20%0ANominal%3A%20Rp%0ATanggal%3A%20%0A%0ABerikut%20saya%20lampirkan%20bukti%20transfernya.%20Semoga%20bermanfaat%20dan%20berkah."
               class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-8 py-4 rounded-2xl flex items-center justify-center gap-3 transition-all"><i
@@ -414,39 +616,82 @@
 
   <footer class="bg-slate-50 border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-6 py-12 md:py-20">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
-        <div class="md:col-span-2">
-          <div class="flex items-center gap-2 mb-6">
-            <div
-              class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold italic text-xl">
-              A</div>
-            <span class="font-extrabold text-xl tracking-tight uppercase text-emerald-800">Amanah<span
-                class="text-orange-600">Mutiara</span></span>
+
+      <div class="flex flex-col lg:flex-row justify-between gap-12">
+
+        <!-- Bagian Teks: Identitas, Navigasi, & Kontak -->
+        <div class="flex flex-col md:flex-row flex-1 gap-10 lg:gap-16">
+
+          <!-- 1. Identitas & Sosmed -->
+          <div class="md:w-1/3 lg:w-1/2 max-w-sm">
+            <div class="flex items-center gap-2 mb-6">
+              <img src="./assets/logo_yayasan.png" alt="Logo Yayasan Amanah Mutiara Insan"
+                class="h-10 w-auto object-contain">
+              <span class="font-extrabold text-xl tracking-tight uppercase text-emerald-800">Amanah<span
+                  class="text-orange-600">Mutiara</span></span>
+            </div>
+            <p class="text-slate-500 mb-6 leading-relaxed">Menjadi lembaga yang dipercaya masyarakat untuk mengelola
+              dana sosial secara amanah dan akuntabel.</p>
+            <div class="flex items-center gap-3">
+              <a href="https://www.instagram.com/yamin.foundation" target="_blank"
+                class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-full text-slate-500 hover:bg-pink-50 hover:text-pink-600 hover:border-pink-200 transition-all shadow-sm">
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+                <span class="text-xs font-bold">@yamin.foundation</span>
+              </a>
+            </div>
           </div>
-          <p class="text-slate-500 max-w-sm">Menjadi lembaga yang dipercaya masyarakat untuk mengelola dana sosial
-            secara amanah dan akuntabel.</p>
+
+          <!-- 2. Navigasi -->
+          <div class="min-w-fit">
+            <h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest text-xs">Navigasi</h4>
+            <ul class="space-y-4 text-slate-500 font-medium">
+              <li><a href="#" class="hover:text-emerald-600 transition-colors">Beranda</a></li>
+              <li><a href="#tentang" class="hover:text-emerald-600 transition-colors">Tentang Kami</a></li>
+              <li><a href="#program" class="hover:text-emerald-600 transition-colors">Program</a></li>
+              <li><a href="#dokumentasi" class="hover:text-emerald-600 transition-colors">Galeri</a></li>
+              <li><a href="#donasi" class="hover:text-emerald-600 transition-colors">Donasi</a></li>
+            </ul>
+          </div>
+
+          <!-- 3. Kontak & Alamat -->
+          <div class="max-w-xs">
+            <h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest text-xs">Kontak Kami</h4>
+            <ul class="space-y-4 text-slate-500 font-medium">
+              <li class="flex items-start gap-3">
+                <i data-lucide="map-pin" class="w-5 h-5 text-emerald-600 mt-0.5 shrink-0"></i>
+                <span>Jl. Bahagia No.8, RT.007/RW.004, Cipondoh Makmur, Kec. Cipondoh, Kota Tangerang, Banten
+                  15148</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="phone" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                <span>+62 858-8223-5171</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="mail" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                <span>foundationyamin@gmail.com</span>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest">Navigasi</h4>
-          <ul class="space-y-4 text-slate-500 font-medium">
-            <li><a href="#tentang" class="hover:text-emerald-600">Tentang Kami</a></li>
-            <li><a href="#program" class="hover:text-emerald-600">Program</a></li>
-            <li><a href="#donasi" class="hover:text-emerald-600">Cara Berdonasi</a></li>
-          </ul>
+
+        <!-- 4. Peta Lokasi (Sisi Kanan) -->
+        <div class="lg:w-full aspect-7/3 lg:h-auto rounded-3xl overflow-hidden border border-white shrink-0">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.388796681056!2d106.6749923!3d-6.2123517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f9db58864c97%3A0xb77266d89868c48b!2sYayasan%20Amanah%20Mutiara%20Insan%20(%20YAMIN%20)!5e0!3m2!1sid!2sid!4v1703649999999!5m2!1sid!2sid"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
-        <div>
-          <h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest">Navigasi</h4>
-          <ul class="space-y-4 text-slate-500 font-medium">
-            <li><a href="#tentang" class="hover:text-emerald-600">Tentang Kami</a></li>
-            <li><a href="#program" class="hover:text-emerald-600">Program</a></li>
-            <li><a href="#dokumentasi" class="hover:text-emerald-600">Galeri</a></li>
-            <li><a href="#donasi" class="hover:text-emerald-600">Cara Berdonasi</a></li>
-          </ul>
+
+      </div>
+
+      <div
+        class="border-t border-slate-200 mt-6 md:mt-12 pt-10 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400 text-xs md:text-sm">
+        <p>© 2025 Yayasan Amanah Mutiara Insan. Hak Cipta Dilindungi.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-slate-600">Kebijakan Privasi</a>
+          <a href="#" class="hover:text-slate-600">Syarat & Ketentuan</a>
         </div>
       </div>
-      <div
-        class="border-t border-slate-200 mt-12 md:mt-20 pt-10 text-slate-400 text-center md:text-left text-xs md:text-sm">
-        © 2025 Yayasan Amanah Mutiara Insan. Hak Cipta Dilindungi.</div>
     </div>
   </footer>
 

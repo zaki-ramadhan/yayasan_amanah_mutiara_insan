@@ -1,71 +1,104 @@
 @import "tailwindcss";
 
-/* custom css */
-body {
-	font-family: "Plus Jakarta Sans", sans-serif;
-}
-
-section {
-	scroll-margin-top: 5rem;
-}
-
-/* Animasi WhatsApp */
-@keyframes custom-pulse {
-	0% {
-		box-shadow: 0 0 0 0
-			rgba(
-				37,
-				211,
-				102,
-				0.7
-			);
+@layer base {
+	body {
+		font-family: "Plus Jakarta Sans",
+			sans-serif;
+		@apply text-slate-900 bg-white overflow-x-hidden;
 	}
 
-	70% {
-		box-shadow: 0 0 0 15px
-			rgba(
-				37,
-				211,
-				102,
+	section {
+		scroll-margin-top: 5rem;
+	}
+}
+
+@theme {
+	--animate-whatsapp: custom-pulse 2s infinite;
+
+	@keyframes scroll {
+		from {
+			transform: translateX(
 				0
 			);
-	}
-
-	100% {
-		box-shadow: 0 0 0 0
-			rgba(
-				37,
-				211,
-				102,
-				0
+		}
+		to {
+			transform: translateX(
+				-50%
 			);
+		}
+	}
+
+	@keyframes custom-pulse {
+		0% {
+			box-shadow: 0
+				0
+				0
+				0
+				rgba(
+					37,
+					211,
+					102,
+					0.7
+				);
+		}
+		70% {
+			box-shadow: 0
+				0
+				0
+				15px
+				rgba(
+					37,
+					211,
+					102,
+					0
+				);
+		}
+		100% {
+			box-shadow: 0
+				0
+				0
+				0
+				rgba(
+					37,
+					211,
+					102,
+					0
+				);
+		}
 	}
 }
 
-/* Seamless Infinite Scroll Logic */
-@keyframes scroll {
-	0% {
-		transform: translateX(0);
+@layer utilities {
+	.scrollbar-hide {
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+		&::-webkit-scrollbar {
+			display: none;
+		}
 	}
 
-	100% {
-		transform: translateX(-50%);
+	.accordion-content {
+		max-height: 0;
+		@apply overflow-hidden transition-all duration-300 ease-in-out opacity-0;
 	}
 
-	/* Scroll setengah dari total lebar track yang sudah diduplikasi */
-}
+	.accordion-item.active .accordion-content {
+		max-height: 500px;
+		@apply opacity-100 pb-5;
+	}
 
-.slider-container {
-	overflow: hidden;
-	width: 100%;
-	position: relative;
-	padding: 20px 0;
+	#mobile-menu {
+		@apply transition-all duration-300 ease-in-out -translate-y-full opacity-0 pointer-events-none flex;
+	}
+
+	#mobile-menu.active {
+		@apply translate-y-0 opacity-100 pointer-events-auto;
+	}
 }
 
 .slider-track {
 	display: flex;
 	width: max-content;
-	gap: 1.5rem;
 	animation: scroll 40s linear infinite;
 }
 
@@ -74,82 +107,24 @@ section {
 }
 
 .doc-card {
-	width: 280px;
-	flex-shrink: 0;
-	position: relative;
-	border-radius: 1.5rem;
-	overflow: hidden;
-	aspect-ratio: 4/5;
+	@apply relative w-[280px] shrink-0 rounded-[1.5rem] overflow-hidden aspect-[4/5];
 }
 
-/* Dokumentasi Hover Effect Perbaikan */
 .doc-overlay {
-	position: absolute;
-	inset: 0;
+	@apply absolute inset-0 flex flex-col justify-end p-6 opacity-0 translate-y-5 transition-all duration-500 ease-out;
 	background: linear-gradient(
 		to top,
 		rgba(6, 78, 59, 0.95),
 		rgba(6, 78, 59, 0.4),
 		transparent
 	);
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
-	padding: 1.5rem;
-	opacity: 0;
-	transition: all 0.5s ease;
-	transform: translateY(20px);
 }
 
 .doc-card:hover .doc-overlay {
-	opacity: 1;
-	transform: translateY(0);
+	@apply opacity-100 translate-y-0;
 }
 
-.animate-whatsapp {
-	animation: custom-pulse 2s infinite;
-	background-color: #25d366;
-}
-
-.accordion-content {
-	max-height: 0;
-	overflow: hidden;
-	transition: all 0.3s ease-in-out;
-	opacity: 0;
-}
-
-.accordion-item.active .accordion-content {
-	max-height: 500px;
-	opacity: 1;
-	padding-bottom: 1.25rem;
-}
-
-.chevron-icon {
-	transition: transform 0.3s ease;
-}
-
-.accordion-item.active .chevron-icon {
-	transform: rotate(180deg);
-}
-
-#mobile-menu {
-	transition: all 0.3s ease-in-out;
-	transform: translateY(-100%);
-	opacity: 0;
-	pointer-events: none;
-}
-
-#mobile-menu.active {
-	transform: translateY(0);
-	opacity: 1;
-	pointer-events: auto;
-}
-
-
-.scrollbar-hide::-webkit-scrollbar {
-    display: none;
-}
-.scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+.icon-box,
+.tab-btn {
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }

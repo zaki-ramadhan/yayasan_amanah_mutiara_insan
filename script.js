@@ -1,264 +1,220 @@
-// 1. Inisialisasi Utama saat DOM Siap
 document.addEventListener('DOMContentLoaded', () => {
+  // Inisialisasi Komponen Utama
   lucide.createIcons();
   syncPhotoCounts();
   initInfiniteScroll();
+  initScrollSpy();
+  initGlobalEventListeners();
 });
 
-// 2. Perbaikan Infinite Scroll Seamless
+// --- 1. NAVIGASI & SCROLL SPY ---
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  if (menu) {
+    menu.classList.toggle('flex');
+    menu.classList.toggle('active');
+  }
+}
+
+function initScrollSpy() {
+  const sections = document.querySelectorAll('section[id], nav[id="home"]');
+  const navLinks = document.querySelectorAll('.group');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+
+  window.addEventListener('scroll', () => {
+    let current = "";
+    const scrollPos = window.pageYOffset + 120;
+
+    sections.forEach(section => {
+      if (scrollPos >= section.offsetTop && scrollPos < (section.offsetTop + section.offsetHeight)) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    // Update Desktop Nav (Tailwind Transitions)
+    navLinks.forEach(link => {
+      const indicator = link.querySelector('.line-indicator');
+      const href = link.getAttribute('href').replace('#', '') || 'home';
+      const isActive = href === current;
+
+      link.classList.toggle('text-emerald-600', isActive);
+      if (indicator) {
+        indicator.classList.toggle('scale-x-100', isActive);
+        indicator.classList.toggle('scale-x-0', !isActive);
+      }
+    });
+
+    // Update Mobile Nav (Tailwind States)
+    mobileLinks.forEach(link => {
+      const href = link.getAttribute('href').replace('#', '') || 'home';
+      const isActive = href === current;
+
+      link.className = isActive
+        ? "mobile-link rounded-lg border-l-4 border-emerald-600 bg-emerald-50 p-3 font-semibold text-emerald-700"
+        : "mobile-link rounded-lg border-l-4 border-transparent p-3 font-semibold text-gray-600 hover:bg-gray-50";
+    });
+  }, { passive: true });
+}
+
+// --- 2. INFINITE SLIDER ---
 function initInfiniteScroll() {
   const track = document.getElementById('slider-track');
   if (track) {
-    const cards = track.innerHTML;
-    track.innerHTML = cards + cards;
+    track.innerHTML += track.innerHTML; // Duplikasi konten untuk loop
   }
 }
 
-// 3. Navigasi Mobile
-function toggleMobileMenu() {
-  const menu = document.getElementById('mobile-menu');
-  if (menu) menu.classList.toggle('active');
-}
-
-// 4. Accordion Logic
-function toggleAccordion(headerElement) {
-  const item = headerElement.parentElement;
-  const allItems = document.querySelectorAll('.accordion-item');
-  const isActive = item.classList.contains('active');
-
-  allItems.forEach(i => {
-    i.classList.remove('active', 'bg-emerald-800');
-    i.classList.add('bg-slate-50');
-    const head = i.querySelector('div[onclick]');
-    if (head) {
-      head.classList.remove('text-white');
-      head.classList.add('text-slate-700');
-    }
-    const content = i.querySelector('.accordion-content');
-    if (content) {
-      content.classList.remove('text-emerald-50');
-      content.classList.add('text-slate-600');
-    }
-  });
-
-  if (!isActive) {
-    item.classList.add('active', 'bg-emerald-800');
-    item.classList.remove('bg-slate-50');
-    headerElement.classList.add('text-white');
-    headerElement.classList.remove('text-slate-700');
-    const activeContent = item.querySelector('.accordion-content');
-    if (activeContent) {
-      activeContent.classList.add('text-emerald-50');
-      activeContent.classList.remove('text-slate-600');
-    }
-  }
-}
-
-// 5. Program Section Logic (SUDAH DIGABUNG DENGAN WHATSAPP & ANIMASI)
-const programData = {
+// --- 3. PROGRAM SECTION LOGIC ---
+const PROGRAM_DATA = {
   pendidikan: {
     title: "Pendidikan Anak Bangsa",
-    desc: "Program beasiswa, perlengkapan sekolah, dan pendampingan belajar khusus bagi anak yatim dan dhuafa.",
-    list: ["Beasiswa SPP Bulanan", "Pembinaan Karakter", "Alat Tulis & Seragam"],
-    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022",
-    waMessage: "Halo Admin Yayasan Amanah Mutiara Insan,%0A%0ASaya tertarik untuk berdonasi pada *PROGRAM PENDIDIKAN* (Beasiswa Yatim/Dhuafa).%0A%0AMohon informasi lebih lanjut mengenai cara penyaluran donasinya. Terima kasih."
+    desc: "Program beasiswa dan pendampingan belajar khusus bagi anak yatim dan dhuafa.",
+    list: ["Beasiswa SPP", "Pembinaan Karakter", "Alat Tulis & Seragam"],
+    img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022",
+    msg: "Halo Admin, saya tertarik donasi PROGRAM PENDIDIKAN."
   },
   sosial: {
     title: "Sosial & Kemanusiaan",
-    desc: "Bantuan pangan, kesehatan, dan tanggap darurat untuk meringankan beban sesama yang membutuhkan.",
-    list: ["Paket Sembako Rutin", "Layanan Kesehatan Gratis", "Bantuan Tanggap Bencana"],
-    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070",
-    waMessage: "Halo Admin Yayasan Amanah Mutiara Insan,%0A%0ASaya ingin berkontribusi dalam *PROGRAM SOSIAL & KEMANUSIAAN*.%0A%0ABagaimana cara saya bisa ikut membantu program ini? Mohon arahannya."
+    desc: "Bantuan pangan dan kesehatan untuk meringankan beban sesama.",
+    list: ["Paket Sembako", "Layanan Kesehatan", "Tanggap Bencana"],
+    img: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070",
+    msg: "Halo Admin, saya tertarik donasi PROGRAM SOSIAL."
   },
   agama: {
     title: "Keagamaan & Akhlak",
-    desc: "Pembangunan sarana ibadah dan pembinaan santri penghafal Al-Qur'an yang berakhlak mulia.",
-    list: ["Wakaf Quran", "Renovasi Musholla", "Beasiswa Santri Tahfidz"],
-    image: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?q=80&w=2064",
-    waMessage: "Halo Admin Yayasan Amanah Mutiara Insan,%0A%0ASaya berniat untuk berdonasi/wakaf pada *PROGRAM KEAGAMAAN*.%0A%0AApakah ada prosedur khusus untuk donasi program ini? Terima kasih."
+    desc: "Pembangunan sarana ibadah dan pembinaan santri penghafal Al-Qur'an.",
+    list: ["Wakaf Quran", "Renovasi Musholla", "Beasiswa Santri"],
+    img: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?q=80&w=2064",
+    msg: "Halo Admin, saya tertarik donasi PROGRAM KEAGAMAAN."
   }
 };
 
 function switchProgram(key) {
   const container = document.getElementById('program-content');
-  if (!container) return;
+  const data = PROGRAM_DATA[key];
+  if (!container || !data) return;
 
-  // Animasi Fade Out
-  container.style.opacity = '0';
+  container.classList.add('opacity-0');
 
   setTimeout(() => {
-    const data = programData[key];
-    const phone = "6285882235171";
-
-    // Update Konten Teks & Gambar
     document.getElementById('pg-title').innerText = data.title;
     document.getElementById('pg-desc').innerText = data.desc;
-    document.getElementById('pg-image').style.backgroundImage = `url('${data.image}')`;
+    document.getElementById('pg-image').style.backgroundImage = `url('${data.img}')`;
+    document.getElementById('pg-wa-link').href = `https://wa.me/6285882235171?text=${encodeURIComponent(data.msg)}`;
 
-    // UPDATE WHATSAPP LINK SECARA DINAMIS
-    const waBtn = document.getElementById('pg-wa-link');
-    if (waBtn) {
-      waBtn.href = `https://wa.me/${phone}?text=${data.waMessage}`;
-    }
+    // Update List
+    document.getElementById('pg-list').innerHTML = data.list.map(item => `
+      <li class="flex items-center gap-3 font-medium text-slate-700">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-orange-600"></i> ${item}
+      </li>
+    `).join('');
 
-    // Update List Benefit
-    const listContainer = document.getElementById('pg-list');
-    listContainer.innerHTML = data.list.map(item => `
-            <li class="flex items-center gap-3 text-slate-700 font-medium">
-                <i data-lucide="check-circle-2" class="w-5 h-5 text-orange-600"></i> ${item}
-            </li>
-        `).join('');
-
-    // Update Styling Tombol Tab
     document.querySelectorAll('.tab-btn').forEach(btn => {
-      const iconBox = btn.querySelector('.icon-box');
       const isSelected = btn.getAttribute('data-program') === key;
+      const iconBox = btn.querySelector('.icon-box');
 
       if (isSelected) {
+        // Style Tab Aktif (Oranye)
         btn.className = "tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-orange-600 text-white shadow-xl flex items-center gap-4 transition-all group";
         if (iconBox) iconBox.className = "icon-box w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center text-white";
       } else {
-        btn.className = "tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-white text-slate-700 shadow-sm flex items-center gap-4 hover:bg-emerald-50 transition-all group border border-slate-100";
+        // Style Tab Tidak Aktif (Putih)
+        btn.className = "tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-white text-slate-700 shadow-sm flex items-center gap-4 hover:bg-emerald-50 transition-all border border-slate-100 group";
         if (iconBox) iconBox.className = "icon-box w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600";
       }
     });
 
-    // Refresh Icons & Fade In
     lucide.createIcons();
-    container.style.opacity = '1';
+    container.classList.remove('opacity-0');
   }, 300);
 }
 
-// 6. Gallery & Modal Logic
-const galleryData = {
-  "Berbagi Pangan Ramadhan": [
-    "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070",
-    "https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070",
-    "https://images.unsplash.com/photo-1544652478-6653e09f18a2?q=80&w=2070"
-  ],
-  "Cek Kesehatan Gratis": [
-    "https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070"
-  ],
-  "Program Belajar Ceria": [
-    "https://images.unsplash.com/photo-1544652478-6653e09f18a2?q=80&w=2070",
-    "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2070",
-    "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070"
-  ]
+// --- 4. GALLERY LOGIC ---
+const GALLERY_ALBUMS = {
+  "Berbagi Pangan Ramadhan": ["https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070", "https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070"],
+  "Cek Kesehatan Gratis": ["https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070"],
+  "Program Belajar Ceria": ["https://images.unsplash.com/photo-1544652478-6653e09f18a2?q=80&w=2070"]
 };
 
 let currentAlbum = [];
 let currentIndex = 0;
 
 function syncPhotoCounts() {
-  const counts = {
-    "count-pangan": "Berbagi Pangan Ramadhan",
-    "count-kesehatan": "Cek Kesehatan Gratis",
-    "count-belajar": "Program Belajar Ceria"
-  };
-  for (const [id, key] of Object.entries(counts)) {
+  const map = { "count-pangan": "Berbagi Pangan Ramadhan", "count-kesehatan": "Cek Kesehatan Gratis", "count-belajar": "Program Belajar Ceria" };
+  Object.entries(map).forEach(([id, key]) => {
     const el = document.getElementById(id);
-    if (el && galleryData[key]) el.innerText = `${galleryData[key].length} Foto`;
-  }
+    if (el) el.innerText = `${GALLERY_ALBUMS[key]?.length || 0} Foto`;
+  });
 }
 
 function openGallery(title) {
-  currentAlbum = galleryData[title] || [];
+  currentAlbum = GALLERY_ALBUMS[title] || [];
   currentIndex = 0;
   if (currentAlbum.length > 0) {
     const modal = document.getElementById('gallery-modal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
+    modal.classList.replace('hidden', 'flex');
     updateModalContent(title);
     document.body.style.overflow = 'hidden';
   }
 }
 
 function updateModalContent(title) {
-  const imgElement = document.getElementById('modal-image');
-  const btnPrev = document.querySelector('button[onclick="prevImage()"]');
-  const btnNext = document.querySelector('button[onclick="nextImage()"]');
-  const counter = document.getElementById('modal-counter');
-
-  imgElement.style.opacity = '0';
+  const img = document.getElementById('modal-image');
+  img.style.opacity = '0';
   setTimeout(() => {
-    imgElement.src = currentAlbum[currentIndex];
+    img.src = currentAlbum[currentIndex];
     document.getElementById('modal-title').innerText = title;
-    if (currentAlbum.length <= 1) {
-      if (btnPrev) btnPrev.classList.add('hidden');
-      if (btnNext) btnNext.classList.add('hidden');
-      if (counter) counter.classList.add('hidden');
-    } else {
-      if (btnPrev) btnPrev.classList.remove('hidden');
-      if (btnNext) btnNext.classList.remove('hidden');
-      if (counter) {
-        counter.classList.remove('hidden');
-        counter.innerText = `Foto ${currentIndex + 1} dari ${currentAlbum.length}`;
-      }
-    }
-    imgElement.style.opacity = '1';
+    const counter = document.getElementById('modal-counter');
+    if (counter) counter.innerText = `Foto ${currentIndex + 1} dari ${currentAlbum.length}`;
+    img.style.opacity = '1';
   }, 200);
 }
 
 function nextImage() {
-  if (currentAlbum.length <= 1) return;
   currentIndex = (currentIndex + 1) % currentAlbum.length;
   updateModalContent(document.getElementById('modal-title').innerText);
 }
 
 function prevImage() {
-  if (currentAlbum.length <= 1) return;
   currentIndex = (currentIndex - 1 + currentAlbum.length) % currentAlbum.length;
   updateModalContent(document.getElementById('modal-title').innerText);
 }
 
 function closeGallery() {
   const modal = document.getElementById('gallery-modal');
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
+  modal.classList.replace('flex', 'hidden');
   document.body.style.overflow = 'auto';
 }
 
-// 7. Filter Gallery
 function filterGallery(category) {
-  const items = document.querySelectorAll('.gallery-item');
-  const buttons = document.querySelectorAll('.filter-btn');
-
-  buttons.forEach(btn => {
-    if (btn.getAttribute('data-filter') === category) {
-      btn.classList.add('bg-emerald-600', 'text-white', 'shadow-md');
-      btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200', 'border', 'border-slate-200', 'hover:border-emerald-600', 'hover:bg-emerald-50');
-    } else {
-      btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-md');
-      btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200', 'border', 'border-slate-200', 'hover:border-emerald-600', 'hover:bg-emerald-50');
-    }
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    const isMatch = category === 'all' || item.getAttribute('data-category') === category;
+    item.classList.toggle('hidden', !isMatch);
   });
 
-  items.forEach(item => {
-    const itemCategory = item.getAttribute('data-category');
-    if (category === 'all' || itemCategory === category) {
-      item.style.display = 'block';
-      setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 10);
-    } else {
-      item.style.opacity = '0';
-      item.style.transform = 'scale(0.95)';
-      setTimeout(() => { item.style.display = 'none'; }, 400);
-    }
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    const isMatch = btn.getAttribute('data-filter') === category;
+    btn.className = isMatch
+      ? "filter-btn bg-emerald-600 text-white px-5 py-2 rounded-full shadow-md transition-all"
+      : "filter-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-full hover:bg-emerald-50 transition-all";
   });
 }
 
-// 8. Event Listeners
-document.addEventListener('keydown', (e) => {
-  const modal = document.getElementById('gallery-modal');
-  if (modal && !modal.classList.contains('hidden')) {
-    if (e.key === 'Escape') closeGallery();
-    if (e.key === 'ArrowRight') nextImage();
-    if (e.key === 'ArrowLeft') prevImage();
-  }
-});
-
-const modalBG = document.getElementById('gallery-modal');
-if (modalBG) {
-  modalBG.addEventListener('click', (e) => {
-    if (e.target.id === 'gallery-modal') closeGallery();
+// --- 5. GLOBAL LISTENERS ---
+function initGlobalEventListeners() {
+  document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('gallery-modal');
+    if (modal && !modal.classList.contains('hidden')) {
+      if (e.key === 'Escape') closeGallery();
+      if (e.key === 'ArrowRight') nextImage();
+      if (e.key === 'ArrowLeft') prevImage();
+    }
   });
+
+  const modalBG = document.getElementById('gallery-modal');
+  if (modalBG) {
+    modalBG.addEventListener('click', (e) => {
+      if (e.target.id === 'gallery-modal') closeGallery();
+    });
+  }
 }

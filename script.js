@@ -16,6 +16,40 @@ function toggleMobileMenu() {
   }
 }
 
+function toggleAccordion(element) {
+  const items = document.querySelectorAll('.accordion-item');
+  const currentItem = element.parentElement;
+  const isOpen = currentItem.classList.contains('active');
+
+  items.forEach(item => {
+    item.classList.remove('active', 'bg-emerald-800');
+    item.classList.add('bg-slate-50');
+
+    // Reset warna teks judul
+    const title = item.querySelector('div:first-child');
+    title.classList.remove('text-white');
+    title.classList.add('text-slate-700');
+
+    // Reset warna teks konten
+    const content = item.querySelector('.accordion-content');
+    content.classList.remove('text-emerald-50');
+    content.classList.add('text-slate-600');
+  });
+
+  if (!isOpen) {
+    currentItem.classList.add('active', 'bg-emerald-800');
+    currentItem.classList.remove('bg-slate-50');
+
+    const title = currentItem.querySelector('div:first-child');
+    title.classList.remove('text-slate-700');
+    title.classList.add('text-white');
+
+    const content = currentItem.querySelector('.accordion-content');
+    content.classList.remove('text-slate-600');
+    content.classList.add('text-emerald-50');
+  }
+}
+
 function initScrollSpy() {
   const sections = document.querySelectorAll('section[id], nav[id="home"]');
   const navLinks = document.querySelectorAll('.group');
@@ -195,8 +229,8 @@ function filterGallery(category) {
   document.querySelectorAll('.filter-btn').forEach(btn => {
     const isMatch = btn.getAttribute('data-filter') === category;
     btn.className = isMatch
-      ? "filter-btn bg-emerald-600 text-white px-5 py-2 rounded-full shadow-md transition-all"
-      : "filter-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-full hover:bg-emerald-50 transition-all";
+      ? "filter-btn bg-emerald-600 text-white px-5 py-2 rounded-xl shadow-md transition-all"
+      : "filter-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-xl hover:bg-emerald-50 transition-all";
   });
 }
 

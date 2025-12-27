@@ -129,21 +129,6 @@
 	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes marquee {
-	0% {
-		transform: translateX(0);
-	}
-	100% {
-		transform: translateX(-50%);
-	}
-}
-.animate-marquee {
-	animation: marquee 15s linear infinite;
-}
-.animate-marquee:hover {
-	animation-play-state: paused;
-}
-
 /* --- Tambahan Animasi Custom --- */
 .hide-scrollbar::-webkit-scrollbar {
 	display: none;
@@ -166,42 +151,6 @@
 
 .animate-float {
 	animation: float 3s ease-in-out infinite;
-}
-
-@keyframes marquee-3d {
-	from {
-		transform: translateX(0);
-	}
-	to {
-		transform: translateX(-50%);
-	}
-}
-
-.animate-marquee-3d {
-	display: flex;
-	gap: 1.5rem;
-	width: max-content;
-	animation: marquee-3d var(--marquee-duration, 40s) linear infinite;
-	transform-style: preserve-3d;
-	will-change: transform;
-}
-
-/* Kecepatan Mobile (Lebih Cepat) */
-@media (max-width: 768px) {
-	.animate-marquee-3d {
-		--marquee-duration: 20s;
-	}
-}
-
-/* Kecepatan Desktop (Lebih Lambat/Elegan) */
-@media (min-width: 769px) {
-	.animate-marquee-3d {
-		--marquee-duration: 45s;
-	}
-}
-
-.animate-marquee-3d:hover {
-	animation-play-state: paused;
 }
 
 .copy-text {

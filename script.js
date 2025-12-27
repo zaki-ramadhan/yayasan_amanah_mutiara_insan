@@ -509,13 +509,45 @@ function updateGalleryControls() {
   }
 }
 
-// Tambahkan event listener scroll pada grid galeri
+// Tambahkan event listener scroll pada grid galeri & ulasan
 document.addEventListener('DOMContentLoaded', () => {
   const grid = document.getElementById('gallery-grid');
   if (grid) {
     grid.addEventListener('scroll', updateGalleryNavButtons);
   }
+  
+  const ulasanTrack = document.getElementById('ulasan-track');
+  if (ulasanTrack) {
+    ulasanTrack.addEventListener('scroll', updateUlasanNavButtons);
+    // Jalankan sekali saat load untuk set status tombol awal
+    updateUlasanNavButtons();
+  }
 });
+
+function updateUlasanNavButtons() {
+  const track = document.getElementById('ulasan-track');
+  const prevBtn = document.getElementById('ulasan-prev-btn');
+  const nextBtn = document.getElementById('ulasan-next-btn');
+  if (!track || !prevBtn || !nextBtn) return;
+
+  const isAtStart = track.scrollLeft <= 5;
+  const isAtEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+
+  prevBtn.disabled = isAtStart;
+  nextBtn.disabled = isAtEnd;
+}
+
+function scrollUlasan(direction) {
+  const track = document.getElementById('ulasan-track');
+  if (!track) return;
+
+  const scrollAmount = track.clientWidth * 0.8;
+  if (direction === 'next') {
+    track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  } else {
+    track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+  }
+}
 
 function updateGalleryNavButtons() {
   const grid = document.getElementById('gallery-grid');
@@ -526,23 +558,8 @@ function updateGalleryNavButtons() {
   const isAtStart = grid.scrollLeft <= 5; // Toleransi 5px
   const isAtEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 5;
 
-  // Style untuk tombol Prev
-  if (isAtStart) {
-    prevBtn.classList.add('opacity-30', 'pointer-events-none');
-    prevBtn.classList.remove('cursor-pointer', 'hover:bg-emerald-600');
-  } else {
-    prevBtn.classList.remove('opacity-30', 'pointer-events-none');
-    prevBtn.classList.add('cursor-pointer');
-  }
-
-  // Style untuk tombol Next
-  if (isAtEnd) {
-    nextBtn.classList.add('opacity-30', 'pointer-events-none');
-    nextBtn.classList.remove('cursor-pointer', 'hover:bg-emerald-600');
-  } else {
-    nextBtn.classList.remove('opacity-30', 'pointer-events-none');
-    nextBtn.classList.add('cursor-pointer');
-  }
+  prevBtn.disabled = isAtStart;
+  nextBtn.disabled = isAtEnd;
 }
 
 function scrollGallery(direction) {

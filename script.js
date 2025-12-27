@@ -63,15 +63,26 @@ function initScrollSpy() {
   const sections = document.querySelectorAll('section[id], nav[id="home"]');
   const navLinks = document.querySelectorAll('.group');
   const mobileLinks = document.querySelectorAll('.mobile-link');
+  const footerLinks = document.querySelectorAll('.footer-link');
 
   window.addEventListener('scroll', () => {
-    let current = "";
-    const scrollPos = window.pageYOffset + 120;
+    let current = "home"; // Default ke home
+    const scrollPos = window.pageYOffset + 150; // Offset lebih besar agar deteksi lebih awal
 
     sections.forEach(section => {
-      if (scrollPos >= section.offsetTop && scrollPos < (section.offsetTop + section.offsetHeight)) {
-        current = section.getAttribute('id');
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.offsetHeight;
+      if (scrollPos >= sectionTop) {
+        current = section.getAttribute('id') || "home";
       }
+    });
+
+    // Update Footer Nav
+    footerLinks.forEach(link => {
+      const href = link.getAttribute('href').replace('#', '') || 'home';
+      const isActive = href === current;
+      link.classList.toggle('text-emerald-600', isActive);
+      link.classList.toggle('font-bold', isActive);
     });
 
     // Update Desktop Nav (Tailwind Transitions)
@@ -89,12 +100,31 @@ function initScrollSpy() {
 
     // Update Mobile Nav (Tailwind States)
     mobileLinks.forEach(link => {
-      const href = link.getAttribute('href').replace('#', '') || 'home';
+      let href = link.getAttribute('href');
+      if (!href || href === "#") href = "home";
+      else href = href.replace('#', '');
+      
       const isActive = href === current;
 
-      link.className = isActive
-        ? "mobile-link rounded-lg border-l-4 border-emerald-600 bg-emerald-50 p-3 font-semibold text-emerald-700"
-        : "mobile-link rounded-lg border-l-4 border-transparent p-3 font-semibold text-gray-600 hover:bg-gray-50";
+      if (isActive) {
+        // Gunakan style.setProperty untuk memastikan style diterapkan
+        link.style.backgroundColor = "rgba(16, 185, 129, 0.1)"; // bg-emerald-500/10
+        link.style.color = "#047857"; // text-emerald-700
+        link.style.borderLeftColor = "#059669"; // border-emerald-600
+        link.style.fontWeight = "700";
+        
+        // Tetap tambahkan class untuk transisi
+        link.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-600');
+        link.classList.remove('text-gray-600', 'border-transparent');
+      } else {
+        link.style.backgroundColor = "transparent";
+        link.style.color = "#4b5563"; // text-gray-600
+        link.style.borderLeftColor = "transparent";
+        link.style.fontWeight = "600";
+        
+        link.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-600');
+        link.classList.add('text-gray-600', 'border-transparent');
+      }
     });
   }, { passive: true });
 }
@@ -162,7 +192,7 @@ function switchProgram(key) {
         if (iconBox) iconBox.className = "icon-box w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center text-white";
       } else {
         // Style Tab Tidak Aktif (Putih)
-        btn.className = "tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-white text-slate-700 shadow-sm flex items-center gap-4 hover:bg-emerald-50 transition-all border border-slate-100 group cursor-pointer";
+        btn.className = "tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-white text-slate-700 shadow-sm flex items-center gap-4 hover:bg-emerald-50 active:bg-emerald-50 active:scale-95 transition-all border border-slate-100 group cursor-pointer";
         if (iconBox) iconBox.className = "icon-box w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600";
       }
     });
@@ -220,6 +250,8 @@ let isDragging = false;
 let startX, startY;
 let translateX = 0;
 let translateY = 0;
+let initialPinchDistance = 0;
+let initialPinchScale = 1;
 
 function syncPhotoCounts() {
   const map = {
@@ -335,37 +367,63 @@ function initImageDrag() {
   if (!img) return;
 
   const handleStart = (e) => {
-    if (currentScale <= 1) return;
-    isDragging = true;
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    startX = clientX - translateX;
-    startY = clientY - translateY;
+    if (e.touches && e.touches.length === 2) {
+      // Deteksi awal Pinch
+      initialPinchDistance = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      initialPinchScale = currentScale;
+    } else {
+      // Drag biasa (satu jari atau mouse)
+      if (currentScale <= 1) return;
+      isDragging = true;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      startX = clientX - translateX;
+      startY = clientY - translateY;
+    }
     if (!e.touches) e.preventDefault();
   };
 
   const handleMove = (e) => {
-    if (!isDragging) return;
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    
-    let rawX = clientX - startX;
-    let rawY = clientY - startY;
+    if (e.touches && e.touches.length === 2) {
+      // Logika Pinch Zooming
+      const currentDistance = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      const ratio = currentDistance / initialPinchDistance;
+      let newScale = initialPinchScale * ratio;
+      
+      // Batasi scale 1x - 3x
+      currentScale = Math.min(3, Math.max(1, newScale));
+      
+      if (currentScale === 1) {
+        translateX = 0;
+        translateY = 0;
+      }
+      applyZoom();
+    } else if (isDragging) {
+      // Logika Dragging
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      
+      let rawX = clientX - startX;
+      let rawY = clientY - startY;
 
-    // Batasan Drag (agar tidak hilang dari layar)
-    const container = img.parentElement;
-    const imgRect = img.getBoundingClientRect();
-    const contRect = container.getBoundingClientRect();
+      const container = img.parentElement;
+      const imgRect = img.getBoundingClientRect();
+      const contRect = container.getBoundingClientRect();
 
-    // Hitung batas maksimal pergeseran (dalam pixel)
-    // imgRect.width adalah lebar gambar setelah di-zoom
-    const limitX = Math.max(0, (imgRect.width - contRect.width) / 2);
-    const limitY = Math.max(0, (imgRect.height - contRect.height) / 2);
+      const limitX = Math.max(0, (imgRect.width - contRect.width) / 2);
+      const limitY = Math.max(0, (imgRect.height - contRect.height) / 2);
 
-    translateX = Math.min(limitX, Math.max(-limitX, rawX));
-    translateY = Math.min(limitY, Math.max(-limitY, rawY));
+      translateX = Math.min(limitX, Math.max(-limitX, rawX));
+      translateY = Math.min(limitY, Math.max(-limitY, rawY));
 
-    applyZoom();
+      applyZoom();
+    }
   };
 
   const handleEnd = () => {
@@ -373,13 +431,46 @@ function initImageDrag() {
     applyZoom();
   };
 
+  // Double Tap / Double Click Toggle Zoom
+  let lastTap = 0;
+  const handleToggleZoom = (e) => {
+    if (currentScale > 1) {
+      resetZoom();
+    } else {
+      currentScale = 2.5;
+      // Tengahkan posisi saat zoom jika memungkinkan
+      translateX = 0;
+      translateY = 0;
+      applyZoom();
+    }
+  };
+
   img.addEventListener('mousedown', handleStart);
   window.addEventListener('mousemove', handleMove);
   window.addEventListener('mouseup', handleEnd);
 
+  // Desktop Double Click
+  img.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    handleToggleZoom();
+  });
+
   // Touch events
-  img.addEventListener('touchstart', handleStart);
-  window.addEventListener('touchmove', handleMove);
+  img.addEventListener('touchstart', (e) => {
+    const currentTime = new Date().getTime();
+    const tapLength = currentTime - lastTap;
+    
+    if (tapLength < 300 && tapLength > 0) {
+      e.preventDefault();
+      handleToggleZoom();
+      lastTap = 0; // Reset agar tidak trigger triple tap
+    } else {
+      handleStart(e);
+      lastTap = currentTime;
+    }
+  });
+
+  window.addEventListener('touchmove', handleMove, { passive: false });
   window.addEventListener('touchend', handleEnd);
 }
 
@@ -393,7 +484,7 @@ function filterGallery(category) {
     const isMatch = btn.getAttribute('data-filter') === category;
     btn.className = isMatch
       ? "filter-btn bg-emerald-600 text-white px-5 py-2 rounded-xl shadow-md transition-all cursor-pointer"
-      : "filter-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-xl hover:bg-emerald-50 transition-all cursor-pointer";
+      : "filter-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-xl hover:bg-emerald-50 active:bg-emerald-50 active:border-emerald-600 active:scale-95 transition-all cursor-pointer";
   });
 
   // Update controls visibility after filtering
@@ -540,14 +631,47 @@ function initCopyToClipboard() {
       // Prioritaskan data-copy, jika tidak ada gunakan innerText (trimmed)
       const textToCopy = el.getAttribute('data-copy') || el.innerText.trim();
       
-      navigator.clipboard.writeText(textToCopy).then(() => {
-        showToast('Teks berhasil disalin!');
-      }).catch(err => {
-        console.error('Gagal menyalin teks: ', err);
-        showToast('Gagal menyalin teks', true);
-      });
+      // Gunakan Clipboard API jika tersedia dan dalam secure context
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showToast('Teks berhasil disalin!');
+        }).catch(err => {
+          copyFallback(textToCopy);
+        });
+      } else {
+        // Fallback untuk non-HTTPS atau browser lama
+        copyFallback(textToCopy);
+      }
     });
   });
+}
+
+function copyFallback(text) {
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  
+  // Pastikan tidak terlihat tapi tetap bisa difokuskan
+  textArea.style.position = "fixed";
+  textArea.style.left = "-9999px";
+  textArea.style.top = "0";
+  document.body.appendChild(textArea);
+  
+  textArea.focus();
+  textArea.select();
+  
+  try {
+    const successful = document.execCommand('copy');
+    if (successful) {
+      showToast('Teks berhasil disalin!');
+    } else {
+      showToast('Gagal menyalin teks', true);
+    }
+  } catch (err) {
+    console.error('Fallback copy failed', err);
+    showToast('Gagal menyalin teks', true);
+  }
+  
+  document.body.removeChild(textArea);
 }
 
 function showToast(message, isError = false) {

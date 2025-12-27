@@ -169,23 +169,11 @@
 }
 
 @keyframes marquee-3d {
-	0% {
-		transform: translate3d(0, 0, 0)
-			rotateY(5deg);
+	from {
+		transform: translateX(0);
 	}
-	50% {
-		transform: translate3d(
-			-25%,
-			0,
-			40px
-		) rotateY(0deg);
-	}
-	100% {
-		transform: translate3d(
-			-50%,
-			0,
-			0
-		) rotateY(-5deg);
+	to {
+		transform: translateX(-50%);
 	}
 }
 
@@ -193,13 +181,37 @@
 	display: flex;
 	gap: 1.5rem;
 	width: max-content;
-	animation: marquee-3d 40s linear infinite;
+	animation: marquee-3d var(--marquee-duration, 40s) linear infinite;
 	transform-style: preserve-3d;
 	will-change: transform;
 }
 
+/* Kecepatan Mobile (Lebih Cepat) */
+@media (max-width: 768px) {
+	.animate-marquee-3d {
+		--marquee-duration: 20s;
+	}
+}
+
+/* Kecepatan Desktop (Lebih Lambat/Elegan) */
+@media (min-width: 769px) {
+	.animate-marquee-3d {
+		--marquee-duration: 45s;
+	}
+}
+
 .animate-marquee-3d:hover {
 	animation-play-state: paused;
+}
+
+.copy-text {
+	-webkit-tap-highlight-color: transparent;
+	user-select: text;
+}
+
+.copy-text:active {
+	opacity: 0.7;
+	transform: scale(0.98);
 }
 
 .glass-card {

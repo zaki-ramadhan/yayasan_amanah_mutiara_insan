@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initInfiniteScroll();
   initScrollSpy();
   initGlobalEventListeners();
+  initCopyToClipboard();
 });
 
 // --- 1. NAVIGASI & SCROLL SPY ---
@@ -187,6 +188,18 @@ function openGallery(title) {
   if (currentAlbum.length > 0) {
     const modal = document.getElementById('gallery-modal');
     modal.classList.replace('hidden', 'flex');
+
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    if (currentAlbum.length <= 1) {
+      if (prevBtn) prevBtn.classList.add('hidden');
+      if (nextBtn) nextBtn.classList.add('hidden');
+    } else {
+      if (prevBtn) prevBtn.classList.remove('hidden');
+      if (nextBtn) nextBtn.classList.remove('hidden');
+    }
+
     updateModalContent(title);
     document.body.style.overflow = 'hidden';
   }
@@ -251,4 +264,59 @@ function initGlobalEventListeners() {
       if (e.target.id === 'gallery-modal') closeGallery();
     });
   }
+}
+
+// --- 6. COPY TO CLIPBOARD ---
+function initCopyToClipboard() {
+  const copyElements = document.querySelectorAll('.copy-text');
+
+  copyElements.forEach(el => {
+    el.addEventListener('click', () => {
+      // Prioritaskan data-copy, jika tidak ada gunakan innerText (trimmed)
+      const textToCopy = el.getAttribute('data-copy') || el.innerText.trim();
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        showToast('Teks berhasil disalin!');
+      }).catch(err => {
+        console.error('Gagal menyalin teks: ', err);
+        showToast('Gagal menyalin teks', true);
+      });
+    });
+  });
+}
+
+function showToast(message, isError = false) {
+  // Cek apakah toast sudah ada, jika ada hapus
+  const existingToast = document.getElementById('toast-notification');
+  if (existingToast) {
+    existingToast.remove();
+  }
+
+  // Buat elemen toast
+  const toast = document.createElement('div');
+  toast.id = 'toast-notification';
+  toast.className = `fixed bottom-6 right-6 z-[10000] px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-y-20 opacity-0 ${
+    isError ? 'bg-red-600 text-white' : 'bg-slate-900 text-white'
+  }`;
+  
+  toast.innerHTML = `
+    <i data-lucide="${isError ? 'alert-circle' : 'check-circle-2'}" class="w-5 h-5"></i>
+    <span class="font-medium text-sm">${message}</span>
+  `;
+
+  document.body.appendChild(toast);
+  lucide.createIcons();
+
+  // Animasi masuk
+  setTimeout(() => {
+    toast.classList.remove('translate-y-20', 'opacity-0');
+  }, 10);
+
+  // Hilangkan otomatis
+  setTimeout(() => {
+    toast.classList.add('translate-y-20', 'opacity-0');
+    setTimeout(() => {
+      toast.remove();
+    }, 300);
+  }, 3000);
 }

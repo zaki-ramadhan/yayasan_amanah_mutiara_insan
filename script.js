@@ -9,10 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
   updateGalleryControls();
   
   // Update Tahun Footer Otomatis
-  const yearEl = document.getElementById('footer-year');
-  if (yearEl) {
-    yearEl.innerText = new Date().getFullYear();
-  }
+  const currentYear = new Date().getFullYear();
+  const yearEls = document.querySelectorAll('#footer-year, #footer-year-privacy');
+  yearEls.forEach(el => el.innerText = currentYear);
 });
 
 window.addEventListener('resize', updateGalleryControls);
@@ -412,9 +411,46 @@ function updateGalleryControls() {
   if (isOverflowing) {
     controls.classList.remove('hidden');
     controls.classList.add('flex');
+    updateGalleryNavButtons(); // Cek status tombol prev/next
   } else {
     controls.classList.add('hidden');
     controls.classList.remove('flex');
+  }
+}
+
+// Tambahkan event listener scroll pada grid galeri
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('gallery-grid');
+  if (grid) {
+    grid.addEventListener('scroll', updateGalleryNavButtons);
+  }
+});
+
+function updateGalleryNavButtons() {
+  const grid = document.getElementById('gallery-grid');
+  const prevBtn = document.getElementById('gallery-prev-btn');
+  const nextBtn = document.getElementById('gallery-next-btn');
+  if (!grid || !prevBtn || !nextBtn) return;
+
+  const isAtStart = grid.scrollLeft <= 5; // Toleransi 5px
+  const isAtEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 5;
+
+  // Style untuk tombol Prev
+  if (isAtStart) {
+    prevBtn.classList.add('opacity-30', 'pointer-events-none');
+    prevBtn.classList.remove('cursor-pointer', 'hover:bg-emerald-600');
+  } else {
+    prevBtn.classList.remove('opacity-30', 'pointer-events-none');
+    prevBtn.classList.add('cursor-pointer');
+  }
+
+  // Style untuk tombol Next
+  if (isAtEnd) {
+    nextBtn.classList.add('opacity-30', 'pointer-events-none');
+    nextBtn.classList.remove('cursor-pointer', 'hover:bg-emerald-600');
+  } else {
+    nextBtn.classList.remove('opacity-30', 'pointer-events-none');
+    nextBtn.classList.add('cursor-pointer');
   }
 }
 
@@ -432,6 +468,19 @@ function scrollGallery(direction) {
 
 // --- 5. GLOBAL LISTENERS ---
 function initGlobalEventListeners() {
+  // Klik di luar untuk menutup mobile menu
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('mobile-menu-btn');
+    
+    if (menu && menu.classList.contains('active')) {
+      // Jika klik bukan di dalam menu dan bukan di tombol toggle
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        toggleMobileMenu();
+      }
+    }
+  });
+
   document.addEventListener('keydown', (e) => {
     const modal = document.getElementById('gallery-modal');
     if (modal && !modal.classList.contains('hidden')) {
@@ -447,14 +496,35 @@ function initGlobalEventListeners() {
       if (e.target.id === 'gallery-modal') closeGallery();
     });
 
-    // Fitur Zoom dengan Scroll Mouse
+    // Fitur Zoom & Navigasi dengan Scroll Mouse
     modalBG.addEventListener('wheel', (e) => {
       if (!modalBG.classList.contains('hidden')) {
         e.preventDefault();
-        if (e.deltaY < 0) {
-          zoomIn();
+        
+        // Deteksi apakah cursor di atas tombol navigasi
+        const isOverNext = e.target.closest('#next-btn');
+        const isOverPrev = e.target.closest('#prev-btn');
+        const isOverClose = e.target.closest('#close-btn');
+
+        if (isOverClose) {
+          // Tidak ada aksi jika di atas tombol close
+          return;
+        }
+
+        if (isOverNext || isOverPrev) {
+          // Navigasi gambar jika di atas tombol panah
+          if (e.deltaY > 0) {
+            nextImage();
+          } else {
+            prevImage();
+          }
         } else {
-          zoomOut();
+          // Zoom jika di area lainnya (gambar/background)
+          if (e.deltaY < 0) {
+            zoomIn();
+          } else {
+            zoomOut();
+          }
         }
       }
     }, { passive: false });

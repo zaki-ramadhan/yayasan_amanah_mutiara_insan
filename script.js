@@ -154,7 +154,7 @@ function switchProgram(key) {
         if (iconBox) iconBox.className = "icon-box w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center text-white";
       } else {
         // Style Tab Tidak Aktif (Putih)
-        btn.className = "tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-white text-slate-700 shadow-sm flex items-center gap-4 hover:bg-emerald-50 transition-all border border-slate-100 group";
+        btn.className = "tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-white text-slate-700 shadow-sm flex items-center gap-4 hover:bg-emerald-50 transition-all border border-slate-100 group cursor-pointer";
         if (iconBox) iconBox.className = "icon-box w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600";
       }
     });
@@ -242,8 +242,8 @@ function filterGallery(category) {
   document.querySelectorAll('.filter-btn').forEach(btn => {
     const isMatch = btn.getAttribute('data-filter') === category;
     btn.className = isMatch
-      ? "filter-btn bg-emerald-600 text-white px-5 py-2 rounded-xl shadow-md transition-all"
-      : "filter-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-xl hover:bg-emerald-50 transition-all";
+      ? "filter-btn bg-emerald-600 text-white px-5 py-2 rounded-xl shadow-md transition-all cursor-pointer"
+      : "filter-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-xl hover:bg-emerald-50 transition-all cursor-pointer";
   });
 }
 

@@ -6,7 +6,16 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollSpy();
   initGlobalEventListeners();
   initCopyToClipboard();
+  updateGalleryControls();
+  
+  // Update Tahun Footer Otomatis
+  const yearEl = document.getElementById('footer-year');
+  if (yearEl) {
+    yearEl.innerText = new Date().getFullYear();
+  }
 });
+
+window.addEventListener('resize', updateGalleryControls);
 
 // --- 1. NAVIGASI & SCROLL SPY ---
 function toggleMobileMenu() {
@@ -102,25 +111,25 @@ function initInfiniteScroll() {
 // --- 3. PROGRAM SECTION LOGIC ---
 const PROGRAM_DATA = {
   pendidikan: {
-    title: "Pendidikan Anak Bangsa",
-    desc: "Program beasiswa dan pendampingan belajar khusus bagi anak yatim dan dhuafa.",
-    list: ["Beasiswa SPP", "Pembinaan Karakter", "Alat Tulis & Seragam"],
-    img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022",
-    msg: "Halo Admin, saya tertarik donasi PROGRAM PENDIDIKAN."
+    title: "Santunan Rutin & Kesejahteraan",
+    desc: "Menjamin kesejahteraan anak binaan melalui pemberian santunan berkala, baik mingguan (Jumat) maupun bulanan untuk kebutuhan pokok mereka.",
+    list: ["Santunan Jumat Berkah", "Santunan Sembako Bulanan", "Kebutuhan Gizi Anak"],
+    img: "assets/doa_bersama_dan_santunan_setiap_jumat_1.jpeg",
+    msg: "Halo Admin, saya tertarik donasi PROGRAM SANTUNAN."
   },
   sosial: {
-    title: "Sosial & Kemanusiaan",
-    desc: "Bantuan pangan dan kesehatan untuk meringankan beban sesama.",
-    list: ["Paket Sembako", "Layanan Kesehatan", "Tanggap Bencana"],
-    img: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070",
+    title: "Aksi Sosial & Kemanusiaan",
+    desc: "Program bantuan kemanusiaan yang bersifat situasional maupun rutin seperti distribusi sembako masyarakat dan sunatan massal.",
+    list: ["Distribusi Paket Sembako", "Program Sunatan Massal", "Bantuan Logistik Sosial"],
+    img: "assets/bantuan_sosial_1.jpeg",
     msg: "Halo Admin, saya tertarik donasi PROGRAM SOSIAL."
   },
   agama: {
-    title: "Keagamaan & Akhlak",
-    desc: "Pembangunan sarana ibadah dan pembinaan santri penghafal Al-Qur'an.",
-    list: ["Wakaf Quran", "Renovasi Musholla", "Beasiswa Santri"],
-    img: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?q=80&w=2064",
-    msg: "Halo Admin, saya tertarik donasi PROGRAM KEAGAMAAN."
+    title: "Ibadah & Qurban",
+    desc: "Memfasilitasi donatur dalam menunaikan ibadah qurban serta mengadakan doa bersama untuk keberkahan yayasan dan para donatur.",
+    list: ["Pelaksanaan Qurban", "Doa Bersama Binaan", "Peringatan Hari Besar"],
+    img: "assets/kegiatan_kurban_1.jpeg",
+    msg: "Halo Admin, saya tertarik donasi PROGRAM IBADAH/QURBAN."
   }
 };
 
@@ -166,16 +175,62 @@ function switchProgram(key) {
 
 // --- 4. GALLERY LOGIC ---
 const GALLERY_ALBUMS = {
-  "Berbagi Pangan Ramadhan": ["https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070", "https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070"],
-  "Cek Kesehatan Gratis": ["https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070"],
-  "Program Belajar Ceria": ["https://images.unsplash.com/photo-1544652478-6653e09f18a2?q=80&w=2070"]
+  "Bantuan Sosial": [
+    "assets/bantuan_sosial_1.jpeg",
+    "assets/bantuan_sosial_2.jpeg",
+    "assets/bantuan_sosial_3.jpeg",
+    "assets/bantuan_sosial_4.jpeg",
+    "assets/bantuan_sosial_5.jpeg",
+    "assets/bantuan_sosial_6.jpeg"
+  ],
+  "Doa Bersama & Santunan Jumat": [
+    "assets/doa_bersama_dan_santunan_setiap_jumat_1.jpeg",
+    "assets/doa_bersama_dan_santunan_setiap_jumat_2.jpeg",
+    "assets/doa_bersama_dan_santunan_setiap_jumat_3.jpeg",
+    "assets/doa_bersama_dan_santunan_setiap_jumat_4.jpeg",
+    "assets/doa_bersama_dan_santunan_setiap_jumat_5.jpeg"
+  ],
+  "Kegiatan Kurban": [
+    "assets/kegiatan_kurban_1.jpeg",
+    "assets/kegiatan_kurban_2.jpeg",
+    "assets/kegiatan_kurban_3.jpeg",
+    "assets/kegiatan_kurban_4.jpeg",
+    "assets/kegiatan_kurban_5.jpeg",
+    "assets/kegiatan_kurban_6.jpeg",
+    "assets/kegiatan_kurban_7.jpeg",
+    "assets/kegiatan_kurban_8.jpeg"
+  ],
+  "Program Sunatan Massal": ["assets/program_sunatan.jpeg"],
+  "Santunan Bulanan": [
+    "assets/santunan_bulanan_1.jpeg",
+    "assets/santunan_bulanan_2.jpeg",
+    "assets/santunan_bulanan_3.jpeg",
+    "assets/santunan_bulanan_4.jpeg"
+  ],
+  "Santunan Donatur": [
+    "assets/santunan_donatur_1.jpeg",
+    "assets/santunan_donatur_2.jpeg",
+    "assets/santunan_donatur_3.jpeg"
+  ]
 };
 
 let currentAlbum = [];
 let currentIndex = 0;
+let currentScale = 1;
+let isDragging = false;
+let startX, startY;
+let translateX = 0;
+let translateY = 0;
 
 function syncPhotoCounts() {
-  const map = { "count-pangan": "Berbagi Pangan Ramadhan", "count-kesehatan": "Cek Kesehatan Gratis", "count-belajar": "Program Belajar Ceria" };
+  const map = {
+    "count-sosial": "Bantuan Sosial",
+    "count-jumat": "Doa Bersama & Santunan Jumat",
+    "count-kurban": "Kegiatan Kurban",
+    "count-sunatan": "Program Sunatan Massal",
+    "count-bulanan": "Santunan Bulanan",
+    "count-donatur": "Santunan Donatur"
+  };
   Object.entries(map).forEach(([id, key]) => {
     const el = document.getElementById(id);
     if (el) el.innerText = `${GALLERY_ALBUMS[key]?.length || 0} Foto`;
@@ -185,6 +240,7 @@ function syncPhotoCounts() {
 function openGallery(title) {
   currentAlbum = GALLERY_ALBUMS[title] || [];
   currentIndex = 0;
+  resetZoom();
   if (currentAlbum.length > 0) {
     const modal = document.getElementById('gallery-modal');
     modal.classList.replace('hidden', 'flex');
@@ -202,12 +258,14 @@ function openGallery(title) {
 
     updateModalContent(title);
     document.body.style.overflow = 'hidden';
+    initImageDrag();
   }
 }
 
 function updateModalContent(title) {
   const img = document.getElementById('modal-image');
   img.style.opacity = '0';
+  resetZoom();
   setTimeout(() => {
     img.src = currentAlbum[currentIndex];
     document.getElementById('modal-title').innerText = title;
@@ -231,6 +289,99 @@ function closeGallery() {
   const modal = document.getElementById('gallery-modal');
   modal.classList.replace('flex', 'hidden');
   document.body.style.overflow = 'auto';
+  resetZoom();
+}
+
+function zoomIn() {
+  if (currentScale < 3) {
+    currentScale += 0.25;
+    applyZoom();
+  }
+}
+
+function zoomOut() {
+  if (currentScale > 1) {
+    currentScale -= 0.25;
+    if (currentScale === 1) {
+      translateX = 0;
+      translateY = 0;
+    }
+    applyZoom();
+  }
+}
+
+function resetZoom() {
+  currentScale = 1;
+  translateX = 0;
+  translateY = 0;
+  applyZoom();
+}
+
+function applyZoom() {
+  const img = document.getElementById('modal-image');
+  const zoomLevel = document.getElementById('zoom-level');
+  
+  if (img) {
+    img.style.transform = `scale(${currentScale}) translate(${translateX / currentScale}px, ${translateY / currentScale}px)`;
+    img.style.cursor = currentScale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'default';
+  }
+
+  if (zoomLevel) {
+    zoomLevel.innerText = `${Math.round(currentScale * 100)}%`;
+  }
+}
+
+function initImageDrag() {
+  const img = document.getElementById('modal-image');
+  if (!img) return;
+
+  const handleStart = (e) => {
+    if (currentScale <= 1) return;
+    isDragging = true;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    startX = clientX - translateX;
+    startY = clientY - translateY;
+    if (!e.touches) e.preventDefault();
+  };
+
+  const handleMove = (e) => {
+    if (!isDragging) return;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    
+    let rawX = clientX - startX;
+    let rawY = clientY - startY;
+
+    // Batasan Drag (agar tidak hilang dari layar)
+    const container = img.parentElement;
+    const imgRect = img.getBoundingClientRect();
+    const contRect = container.getBoundingClientRect();
+
+    // Hitung batas maksimal pergeseran (dalam pixel)
+    // imgRect.width adalah lebar gambar setelah di-zoom
+    const limitX = Math.max(0, (imgRect.width - contRect.width) / 2);
+    const limitY = Math.max(0, (imgRect.height - contRect.height) / 2);
+
+    translateX = Math.min(limitX, Math.max(-limitX, rawX));
+    translateY = Math.min(limitY, Math.max(-limitY, rawY));
+
+    applyZoom();
+  };
+
+  const handleEnd = () => {
+    isDragging = false;
+    applyZoom();
+  };
+
+  img.addEventListener('mousedown', handleStart);
+  window.addEventListener('mousemove', handleMove);
+  window.addEventListener('mouseup', handleEnd);
+
+  // Touch events
+  img.addEventListener('touchstart', handleStart);
+  window.addEventListener('touchmove', handleMove);
+  window.addEventListener('touchend', handleEnd);
 }
 
 function filterGallery(category) {
@@ -245,6 +396,38 @@ function filterGallery(category) {
       ? "filter-btn bg-emerald-600 text-white px-5 py-2 rounded-xl shadow-md transition-all cursor-pointer"
       : "filter-btn bg-white text-slate-600 border border-slate-200 px-5 py-2 rounded-xl hover:bg-emerald-50 transition-all cursor-pointer";
   });
+
+  // Update controls visibility after filtering
+  setTimeout(updateGalleryControls, 100);
+}
+
+function updateGalleryControls() {
+  const grid = document.getElementById('gallery-grid');
+  const controls = document.getElementById('gallery-controls');
+  if (!grid || !controls) return;
+
+  // Sembunyikan jika lebar konten <= lebar container (tidak overflow)
+  const isOverflowing = grid.scrollWidth > grid.clientWidth;
+  
+  if (isOverflowing) {
+    controls.classList.remove('hidden');
+    controls.classList.add('flex');
+  } else {
+    controls.classList.add('hidden');
+    controls.classList.remove('flex');
+  }
+}
+
+function scrollGallery(direction) {
+  const grid = document.getElementById('gallery-grid');
+  if (!grid) return;
+
+  const scrollAmount = grid.clientWidth * 0.8; // Geser sekitar 80% lebar kontainer
+  if (direction === 'next') {
+    grid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  } else {
+    grid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+  }
 }
 
 // --- 5. GLOBAL LISTENERS ---
@@ -263,6 +446,18 @@ function initGlobalEventListeners() {
     modalBG.addEventListener('click', (e) => {
       if (e.target.id === 'gallery-modal') closeGallery();
     });
+
+    // Fitur Zoom dengan Scroll Mouse
+    modalBG.addEventListener('wheel', (e) => {
+      if (!modalBG.classList.contains('hidden')) {
+        e.preventDefault();
+        if (e.deltaY < 0) {
+          zoomIn();
+        } else {
+          zoomOut();
+        }
+      }
+    }, { passive: false });
   }
 }
 

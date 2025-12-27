@@ -10,6 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link href="./src/output.css" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="icon" type="image/png" href="./assets/logo_yayasan.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
@@ -97,7 +98,7 @@
     <div
       class="max-w-7xl mx-auto relative rounded-4xl md:rounded-[40px] overflow-hidden bg-emerald-800 min-h-[500px] flex items-center">
       <div
-        class="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center">
+        class="absolute inset-0 opacity-40 bg-[url('assets/doa_bersama_dan_santunan_setiap_jumat_3.jpeg')] bg-cover bg-center">
       </div>
       <div
         class="absolute inset-0 bg-gradient-to-b from-emerald-950/80 md:bg-gradient-to-r md:from-emerald-950/90 to-transparent">
@@ -162,13 +163,13 @@
     <div class="grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
       <div class="relative order-2 lg:order-1">
         <div class="rounded-3xl overflow-hidden shadow-2xl">
-          <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=2070&auto=format&fit=crop"
+          <img src="assets/doa_bersama_dan_santunan_setiap_jumat_1.jpeg"
             alt="Kegiatan Yayasan" class="w-full aspect-square md:aspect-4/5 object-cover">
         </div>
         <div
           class="absolute -bottom-6 -right-4 md:-bottom-8 md:-right-8 bg-orange-600 p-6 md:p-8 rounded-2xl text-white shadow-xl">
           <p class="text-2xl md:text-3xl font-bold">100+</p>
-          <p class="text-xs md:text-sm opacity-80">Donatur Aktif</p>
+          <p class="text-xs md:text-sm opacity-80">Anak Binaan</p>
         </div>
       </div>
       <div class="order-1 lg:order-2">
@@ -246,24 +247,24 @@
         <div class="lg:col-span-4 flex flex-row lg:flex-col gap-3 overflow-x-auto pb-4 lg:pb-0 scrollbar-hide"
           id="tab-navigation">
           <button onclick="switchProgram('pendidikan')" data-program="pendidikan"
-            class="tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-orange-600 text-white shadow-xl flex items-center gap-4 transition-all group cursor-pointer">
+            class="tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-orange-600 text-white shadow-xl flex items-center gap-4 transition-all group">
             <div class="icon-box w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center text-white"><i
-                data-lucide="graduation-cap"></i></div>
-            <span class="font-bold text-sm md:text-lg whitespace-nowrap">Pendidikan Berdaya</span>
+                data-lucide="gift"></i></div>
+            <span class="font-bold text-sm md:text-lg whitespace-nowrap">Program Santunan</span>
           </button>
           <button onclick="switchProgram('sosial')" data-program="sosial"
-            class="tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-white text-slate-700 shadow-sm flex items-center gap-4 hover:bg-emerald-50 transition-all group cursor-pointer border border-slate-100">
+            class="tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-white text-slate-700 shadow-sm flex items-center gap-4 hover:bg-emerald-50 transition-all group border border-slate-100 cursor-pointer">
             <div class="icon-box w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600">
-              <i data-lucide="heart-handshake"></i>
+              <i data-lucide="users"></i>
             </div>
-            <span class="font-bold text-sm md:text-lg whitespace-nowrap">Sosial & Kemanusiaan</span>
+            <span class="font-bold text-sm md:text-lg whitespace-nowrap">Aksi Kemanusiaan</span>
           </button>
           <button onclick="switchProgram('agama')" data-program="agama"
-            class="tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-white text-slate-700 shadow-sm flex items-center gap-4 hover:bg-emerald-50 transition-all group cursor-pointer border border-slate-100">
+            class="tab-btn shrink-0 w-max lg:w-full text-left p-4 md:p-6 rounded-2xl bg-white text-slate-700 shadow-sm flex items-center gap-4 hover:bg-emerald-50 transition-all group border border-slate-100 cursor-pointer">
             <div class="icon-box w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600">
-              <i data-lucide="book-open-check"></i>
+              <i data-lucide="moon-star"></i>
             </div>
-            <span class="font-bold text-sm md:text-lg whitespace-nowrap">Keagamaan & Akhlak</span>
+            <span class="font-bold text-sm md:text-lg whitespace-nowrap">Ibadah & Qurban</span>
           </button>
         </div>
         <div
@@ -287,7 +288,7 @@
                 Program Ini</a>
             </div>
             <div id="pg-image" class="bg-cover bg-center h-64 md:h-full order-1 md:order-2"
-              style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022&auto=format&fit=crop')">
+              style="background-image: url('assets/doa_bersama_dan_santunan_setiap_jumat_1.jpeg')">
             </div>
           </div>
         </div>
@@ -316,48 +317,120 @@
 
       <div id="gallery-grid" class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 hide-scrollbar scroll-smooth">
 
+        <!-- Bantuan Sosial -->
         <div class="gallery-item snap-center shrink-0 w-[85%] sm:w-[45%] lg:w-[31%] group cursor-pointer relative" data-category="album"
-          onclick="openGallery('Berbagi Pangan Ramadhan')">
+          onclick="openGallery('Bantuan Sosial')">
           <div
             class="relative overflow-hidden rounded-[32px] aspect-[4/5] bg-slate-200 shadow-lg transition-transform duration-300 group-hover:scale-[1.02]">
-            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070"
-              class="w-full h-full object-cover" />
+            <img src="assets/bantuan_sosial_1.jpeg" class="w-full h-full object-cover" />
             <div
               class="absolute top-5 right-5 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
               <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span id="count-pangan" class="text-[10px] font-bold text-slate-800">3 Foto</span>
+              <span id="count-sosial" class="text-[10px] font-bold text-slate-800">0 Foto</span>
+            </div>
+            <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-black/80 to-transparent">
+              <h3 class="text-white font-bold text-lg">Bantuan Sosial</h3>
             </div>
           </div>
         </div>
 
-        <div class="gallery-item snap-center shrink-0 w-[85%] sm:w-[45%] lg:w-[31%] group cursor-pointer relative" data-category="single"
-          onclick="openGallery('Cek Kesehatan Gratis')">
+        <!-- Doa Bersama & Santunan Jumat -->
+        <div class="gallery-item snap-center shrink-0 w-[85%] sm:w-[45%] lg:w-[31%] group cursor-pointer relative" data-category="album"
+          onclick="openGallery('Doa Bersama & Santunan Jumat')">
           <div
             class="relative overflow-hidden rounded-[32px] aspect-[4/5] bg-slate-200 shadow-lg transition-transform duration-300 group-hover:scale-[1.02]">
-            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070"
-              class="w-full h-full object-cover" />
+            <img src="assets/doa_bersama_dan_santunan_setiap_jumat_1.jpeg" class="w-full h-full object-cover" />
+            <div
+              class="absolute top-5 right-5 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-600"></i>
+              <span id="count-jumat" class="text-[10px] font-bold text-slate-800">0 Foto</span>
+            </div>
+            <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-black/80 to-transparent">
+              <h3 class="text-white font-bold text-lg">Santunan Jumat</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kegiatan Kurban -->
+        <div class="gallery-item snap-center shrink-0 w-[85%] sm:w-[45%] lg:w-[31%] group cursor-pointer relative" data-category="album"
+          onclick="openGallery('Kegiatan Kurban')">
+          <div
+            class="relative overflow-hidden rounded-[32px] aspect-[4/5] bg-slate-200 shadow-lg transition-transform duration-300 group-hover:scale-[1.02]">
+            <img src="assets/kegiatan_kurban_1.jpeg" class="w-full h-full object-cover" />
+            <div
+              class="absolute top-5 right-5 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-600"></i>
+              <span id="count-kurban" class="text-[10px] font-bold text-slate-800">0 Foto</span>
+            </div>
+            <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-black/80 to-transparent">
+              <h3 class="text-white font-bold text-lg">Kegiatan Kurban</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program Sunatan Massal -->
+        <div class="gallery-item snap-center shrink-0 w-[85%] sm:w-[45%] lg:w-[31%] group cursor-pointer relative" data-category="single"
+          onclick="openGallery('Program Sunatan Massal')">
+          <div
+            class="relative overflow-hidden rounded-[32px] aspect-[4/5] bg-slate-200 shadow-lg transition-transform duration-300 group-hover:scale-[1.02]">
+            <img src="assets/program_sunatan.jpeg" class="w-full h-full object-cover" />
             <div
               class="absolute top-5 right-5 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
               <i data-lucide="image" class="w-3.5 h-3.5 text-slate-600"></i>
-              <span id="count-kesehatan" class="text-[10px] font-bold text-slate-800">1 Foto</span>
+              <span id="count-sunatan" class="text-[10px] font-bold text-slate-800">0 Foto</span>
+            </div>
+            <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-black/80 to-transparent">
+              <h3 class="text-white font-bold text-lg">Sunatan Massal</h3>
             </div>
           </div>
         </div>
 
+        <!-- Santunan Bulanan -->
         <div class="gallery-item snap-center shrink-0 w-[85%] sm:w-[45%] lg:w-[31%] group cursor-pointer relative" data-category="album"
-          onclick="openGallery('Program Belajar Ceria')">
+          onclick="openGallery('Santunan Bulanan')">
           <div
             class="relative overflow-hidden rounded-[32px] aspect-[4/5] bg-slate-200 shadow-lg transition-transform duration-300 group-hover:scale-[1.02]">
-            <img src="https://images.unsplash.com/photo-1544652478-6653e09f18a2?q=80&w=2070"
-              class="w-full h-full object-cover" />
+            <img src="assets/santunan_bulanan_1.jpeg" class="w-full h-full object-cover" />
             <div
               class="absolute top-5 right-5 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
-              <i data-lucide="layers" class="w-3.5 h-3.5 text-orange-600"></i>
-              <span id="count-belajar" class="text-[10px] font-bold text-slate-800">3 Foto</span>
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-600"></i>
+              <span id="count-bulanan" class="text-[10px] font-bold text-slate-800">0 Foto</span>
+            </div>
+            <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-black/80 to-transparent">
+              <h3 class="text-white font-bold text-lg">Santunan Bulanan</h3>
             </div>
           </div>
         </div>
 
+        <!-- Santunan Donatur -->
+        <div class="gallery-item snap-center shrink-0 w-[85%] sm:w-[45%] lg:w-[31%] group cursor-pointer relative transition-all duration-500 group-hover/gallery:opacity-40 hover:!opacity-100" data-category="album"
+          onclick="openGallery('Santunan Donatur')">
+          <div
+            class="relative overflow-hidden rounded-[32px] aspect-[4/5] bg-slate-200 shadow-lg transition-transform duration-300 group-hover:scale-[1.02]">
+            <img src="assets/santunan_donatur_1.jpeg" class="w-full h-full object-cover" />
+            <div
+              class="absolute top-5 right-5 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-600"></i>
+              <span id="count-donatur" class="text-[10px] font-bold text-slate-800">0 Foto</span>
+            </div>
+            <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-black/80 to-transparent">
+              <h3 class="text-white font-bold text-lg">Santunan Donatur</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slider Controls -->
+      <div id="gallery-controls" class="flex justify-center gap-4 mt-8">
+        <button onclick="scrollGallery('prev')" 
+          class="group p-4 rounded-2xl bg-white border border-slate-200 text-slate-600 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-all shadow-sm cursor-pointer">
+          <i data-lucide="chevron-left" class="w-6 h-6 group-hover:-translate-x-1 transition-transform"></i>
+        </button>
+        <button onclick="scrollGallery('next')" 
+          class="group p-4 rounded-2xl bg-white border border-slate-200 text-slate-600 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-all shadow-sm cursor-pointer">
+          <i data-lucide="chevron-right" class="w-6 h-6 group-hover:translate-x-1 transition-transform"></i>
+        </button>
       </div>
     </div>
   </section>
@@ -367,6 +440,10 @@
       <span class="text-orange-600 font-bold text-sm tracking-widest uppercase mb-2 block">Kata Mereka</span>
       <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Apa Kata Donatur?</h2>
       <p class="text-slate-500 mt-4">Ulasan jujur dari Google Maps tentang Yayasan Amanah Mutiara Insan (YAMIN)</p>
+      <div class="mt-3 flex items-center justify-center gap-2 text-xs font-medium text-slate-400 italic">
+        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+        <span>Data ulasan diperbarui per: Desember 2025</span>
+      </div>
     </div>
 
     <!-- Marquee Container -->
@@ -620,16 +697,16 @@
 
             <!-- Card Image Asset -->
             <div class="relative z-10 transition-transform duration-500 hover:scale-[1.02]">
-              <img src="assets/kartu_mandiri_3d_yamin_no_bg_cropped.png"
+              <img src="assets/kartu_mandiri_3d_yamin_no_bg_cropped_highlight.png"
                 alt="Kartu Rekening Mandiri Yayasan Amanah Mutiara Insan"
-                class="w-full h-auto drop-shadow-2xl rounded-2xl scale-170 md:scale-150">
+                class="w-full h-auto drop-shadow-2xl rounded-2xl scale-240 md:scale-220">
             </div>
           </div>
 
           <!-- Bank Account Details (Text version for easy copy) -->
           <div class="mb-12 space-y-2">
             <div class="flex flex-col items-center">
-              <span class="text-emerald-300 text-xs font-bold uppercase tracking-widest mb-2">Bank Mandiri</span>
+              <span class="text-white text-sm font-bold uppercase tracking-widest mb-3">Bank Mandiri</span>
               <div class="copy-text group flex items-center gap-3 bg-white/10 px-4 py-2 rounded-2xl border border-white/20 cursor-pointer transition-all" title="Klik untuk menyalin" data-copy="1650001752998">
                 <span class="text-xl md:text-2xl font-mono font-bold tracking-wider text-white group-hover:text-emerald-300 transition-colors">165 000 175 2998</span>
                 <span class="p-2 rounded-xl group-hover:bg-white/10 transition-colors">
@@ -686,7 +763,7 @@
           </div>
 
           <!-- 2. Navigasi -->
-          <div class="min-w-fit">
+          <div class="md:w-1/4">
             <h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest text-xs">Navigasi</h4>
             <ul class="space-y-4 text-slate-500 font-medium">
               <li><a href="#" class="hover:text-emerald-600 transition-colors">Beranda</a></li>
@@ -699,7 +776,7 @@
           </div>
 
           <!-- 3. Kontak & Alamat -->
-          <div class="max-w-xs">
+          <div class="md:w-5/12">
             <h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest text-xs">Kontak Kami</h4>
             <ul class="space-y-4 text-slate-500 font-medium">
               <li class="flex items-start gap-3">
@@ -743,9 +820,8 @@
 
       </div>
 
-      <div
-        class="border-t border-slate-200 mt-6 md:mt-12 pt-10 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400 text-xs md:text-sm">
-        <p>© 2026 Yayasan Amanah Mutiara Insan. Hak Cipta Dilindungi.</p>
+      <div class="border-t border-slate-200 mt-12 md:mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400 text-sm font-medium">
+        <p>© <span id="footer-year">2026</span> Yayasan Amanah Mutiara Insan. Hak Cipta Dilindungi.</p>
         <div class="flex gap-6">
           <a href="#" class="hover:text-slate-600">Kebijakan Privasi</a>
           <a href="#" class="hover:text-slate-600">Syarat & Ketentuan</a>
@@ -766,28 +842,45 @@
   <!-- Gallery Modal -->
   <div id="gallery-modal"
     class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/95 backdrop-blur-md transition-all duration-300">
-    <button onclick="closeGallery()" class="absolute top-6 right-6 text-white hover:text-orange-500 transition-colors">
-      <i data-lucide="x" class="w-8 h-8"></i>
+    <button onclick="closeGallery()" class="absolute top-6 right-6 z-[10003] p-3 rounded-full bg-white/10 hover:bg-orange-500 text-white transition-all backdrop-blur-md border border-white/10">
+      <i data-lucide="x" class="w-6 h-6"></i>
     </button>
 
     <button id="prev-btn" onclick="prevImage()"
-      class="absolute left-4 md:left-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all backdrop-blur-md group">
+      class="absolute left-4 md:left-8 z-[10001] p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all backdrop-blur-md group">
       <i data-lucide="chevron-left" class="w-6 h-6 group-hover:-translate-x-1 transition-transform"></i>
     </button>
 
-    <div class="max-w-5xl w-full mx-6 flex flex-col items-center gap-4">
-      <div class="relative w-full aspect-[4/3] md:aspect-[16/9] max-h-[80vh] rounded-2xl overflow-hidden shadow-2xl">
-        <img id="modal-image" src="" class="w-full h-full object-cover rounded-3xl bg-black/50 transition-opacity duration-300"
-          alt="Gallery Preview">
+    <!-- Zoom Controls -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-[10002] flex items-center gap-4 bg-black/60 backdrop-blur-xl px-5 py-2.5 rounded-2xl border border-white/10 shadow-2xl">
+      <button onclick="zoomOut()" class="text-white hover:text-emerald-400 transition-colors p-1">
+        <i data-lucide="zoom-out" class="w-5 h-5"></i>
+      </button>
+      <button id="zoom-level" onclick="resetZoom()" class="text-white hover:text-emerald-400 transition-colors px-2 font-mono font-bold text-xs border-x border-white/10">
+        100%
+      </button>
+      <button onclick="zoomIn()" class="text-white hover:text-emerald-400 transition-colors p-1">
+        <i data-lucide="zoom-in" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="max-w-6xl w-full h-full px-12 md:px-24 py-4 md:py-8 flex flex-col items-center justify-center gap-4">
+      <div class="relative w-full h-[70vh] flex items-center justify-center overflow-hidden rounded-3xl bg-black/10">
+        <img id="modal-image" src="" 
+          class="max-w-full max-h-full object-contain shadow-2xl rounded-3xl transition-all duration-300 ease-out"
+          alt="Gallery Preview"
+          style="transform: scale(1); cursor: grab;">
       </div>
-      <div class="text-center">
-        <h3 id="modal-title" class="text-xl md:text-2xl font-bold text-white mb-1"></h3>
-        <p id="modal-counter" class="text-sm font-medium text-slate-400"></p>
+      
+      <!-- Text Info Container -->
+      <div class="text-center bg-black/40 backdrop-blur-md px-8 py-4 rounded-3xl border border-white/10 max-w-2xl mx-auto mb-16">
+        <h3 id="modal-title" class="text-lg md:text-2xl font-bold text-white mb-1 tracking-tight"></h3>
+        <p id="modal-counter" class="text-xs md:text-sm font-semibold text-emerald-400/90 uppercase tracking-widest"></p>
       </div>
     </div>
 
     <button id="next-btn" onclick="nextImage()"
-      class="absolute right-4 md:right-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all backdrop-blur-md group">
+      class="absolute right-4 md:right-8 z-[10001] p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all backdrop-blur-md group">
       <i data-lucide="chevron-right" class="w-6 h-6 group-hover:translate-x-1 transition-transform"></i>
     </button>
   </div>

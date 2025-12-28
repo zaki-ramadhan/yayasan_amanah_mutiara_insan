@@ -455,14 +455,14 @@
 
     <!-- Slider Container -->
     <div class="relative w-full max-w-7xl mx-auto px-6">
-      <!-- Navigation Buttons -->
-      <div class="absolute -top-16 right-6 flex gap-3 z-10">
+      <!-- Navigation Buttons (Desktop Only) -->
+      <div class="absolute -top-16 right-6 hidden md:flex gap-3 z-10">
         <button id="ulasan-prev-btn" onclick="scrollUlasan('prev')"
-          class="p-3 rounded-full bg-white border border-slate-200 text-slate-400 transition-all shadow-sm cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed enabled:hover:bg-emerald-600 enabled:hover:text-white enabled:hover:border-emerald-600 enabled:active:scale-90">
+          class="p-3 rounded-full bg-white border border-slate-200 text-slate-400 transition-all shadow-sm cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed enabled:hover:bg-emerald-600 enabled:hover:text-white enabled:hover:border-emerald-600 enabled:active:bg-emerald-600 enabled:active:text-white enabled:active:border-emerald-600 enabled:active:scale-90">
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
         <button id="ulasan-next-btn" onclick="scrollUlasan('next')"
-          class="p-3 rounded-full bg-white border border-slate-200 text-slate-400 transition-all shadow-sm cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed enabled:hover:bg-emerald-600 enabled:hover:text-white enabled:hover:border-emerald-600 enabled:active:scale-90">
+          class="p-3 rounded-full bg-white border border-slate-200 text-slate-400 transition-all shadow-sm cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed enabled:hover:bg-emerald-600 enabled:hover:text-white enabled:hover:border-emerald-600 enabled:active:bg-emerald-600 enabled:active:text-white enabled:active:border-emerald-600 enabled:active:scale-90">
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
       </div>
@@ -597,6 +597,18 @@
           </div>
         </a>
       </div>
+      
+      <!-- Navigation Buttons (Mobile Only) -->
+      <div class="flex md:hidden justify-center gap-4 mt-10 mb-4">
+        <button id="ulasan-prev-btn-mobile" onclick="scrollUlasan('prev')"
+          class="p-4 rounded-full bg-white border border-slate-200 text-slate-400 transition-all shadow-sm cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed enabled:hover:bg-emerald-600 enabled:hover:text-white enabled:hover:border-emerald-600 enabled:active:bg-emerald-600 enabled:active:text-white enabled:active:border-emerald-600 enabled:active:scale-90">
+          <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+        <button id="ulasan-next-btn-mobile" onclick="scrollUlasan('next')"
+          class="p-4 rounded-full bg-white border border-slate-200 text-slate-400 transition-all shadow-sm cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed enabled:hover:bg-emerald-600 enabled:hover:text-white enabled:hover:border-emerald-600 enabled:active:bg-emerald-600 enabled:active:text-white enabled:active:border-emerald-600 enabled:active:scale-90">
+          <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -683,7 +695,9 @@
               <span class="font-extrabold text-xl tracking-tight uppercase text-emerald-800">Amanah<span
                   class="text-orange-600">Mutiara</span></span>
             </div>
-            <p class="text-slate-500 mb-6 leading-relaxed text-base md:text-sm">Lembaga sosial dan kemanusiaan yang berfokus pada pengelolaan program berbasis amanah, akuntabilitas, dan keberlanjutan demi masyarakat yang lebih berdaya.</p>
+            <p class="text-slate-500 mb-6 leading-relaxed text-base md:text-sm">Lembaga sosial dan kemanusiaan yang
+              berfokus pada pengelolaan program berbasis amanah, akuntabilitas, dan keberlanjutan demi masyarakat yang
+              lebih berdaya.</p>
             <div class="flex items-center gap-3">
               <a href="https://www.instagram.com/yamin.foundation" target="_blank"
                 class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-full text-slate-500 hover:bg-pink-50 hover:text-pink-600 hover:border-pink-200 transition-all shadow-sm">

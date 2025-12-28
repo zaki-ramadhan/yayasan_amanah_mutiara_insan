@@ -526,15 +526,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function updateUlasanNavButtons() {
   const track = document.getElementById('ulasan-track');
-  const prevBtn = document.getElementById('ulasan-prev-btn');
-  const nextBtn = document.getElementById('ulasan-next-btn');
-  if (!track || !prevBtn || !nextBtn) return;
+  
+  // Select both desktop and mobile buttons
+  const prevBtns = [
+    document.getElementById('ulasan-prev-btn'),
+    document.getElementById('ulasan-prev-btn-mobile')
+  ];
+  const nextBtns = [
+    document.getElementById('ulasan-next-btn'),
+    document.getElementById('ulasan-next-btn-mobile')
+  ];
+
+  if (!track) return;
 
   const isAtStart = track.scrollLeft <= 5;
   const isAtEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
 
-  prevBtn.disabled = isAtStart;
-  nextBtn.disabled = isAtEnd;
+  // Update all prev buttons
+  prevBtns.forEach(btn => {
+    if (btn) btn.disabled = isAtStart;
+  });
+
+  // Update all next buttons
+  nextBtns.forEach(btn => {
+    if (btn) btn.disabled = isAtEnd;
+  });
 }
 
 function scrollUlasan(direction) {

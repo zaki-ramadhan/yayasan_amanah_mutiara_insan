@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initGlobalEventListeners();
   initCopyToClipboard();
   updateGalleryControls();
-  
+
   // Update Tahun Footer Otomatis
   const currentYear = new Date().getFullYear();
   const yearEls = document.querySelectorAll('#footer-year, #footer-year-privacy');
@@ -103,7 +103,7 @@ function initScrollSpy() {
       let href = link.getAttribute('href');
       if (!href || href === "#") href = "home";
       else href = href.replace('#', '');
-      
+
       const isActive = href === current;
 
       if (isActive) {
@@ -112,7 +112,7 @@ function initScrollSpy() {
         link.style.color = "#047857"; // text-emerald-700
         link.style.borderLeftColor = "#059669"; // border-emerald-600
         link.style.fontWeight = "700";
-        
+
         // Tetap tambahkan class untuk transisi
         link.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-600');
         link.classList.remove('text-gray-600', 'border-transparent');
@@ -121,7 +121,7 @@ function initScrollSpy() {
         link.style.color = "#4b5563"; // text-gray-600
         link.style.borderLeftColor = "transparent";
         link.style.fontWeight = "600";
-        
+
         link.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-600');
         link.classList.add('text-gray-600', 'border-transparent');
       }
@@ -351,7 +351,7 @@ function resetZoom() {
 function applyZoom() {
   const img = document.getElementById('modal-image');
   const zoomLevel = document.getElementById('zoom-level');
-  
+
   if (img) {
     img.style.transform = `scale(${currentScale}) translate(${translateX / currentScale}px, ${translateY / currentScale}px)`;
     img.style.cursor = currentScale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'default';
@@ -395,10 +395,10 @@ function initImageDrag() {
       );
       const ratio = currentDistance / initialPinchDistance;
       let newScale = initialPinchScale * ratio;
-      
+
       // Batasi scale 1x - 3x
       currentScale = Math.min(3, Math.max(1, newScale));
-      
+
       if (currentScale === 1) {
         translateX = 0;
         translateY = 0;
@@ -408,7 +408,7 @@ function initImageDrag() {
       // Logika Dragging
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      
+
       let rawX = clientX - startX;
       let rawY = clientY - startY;
 
@@ -459,7 +459,7 @@ function initImageDrag() {
   img.addEventListener('touchstart', (e) => {
     const currentTime = new Date().getTime();
     const tapLength = currentTime - lastTap;
-    
+
     if (tapLength < 300 && tapLength > 0) {
       e.preventDefault();
       handleToggleZoom();
@@ -498,7 +498,7 @@ function updateGalleryControls() {
 
   // Sembunyikan jika lebar konten <= lebar container (tidak overflow)
   const isOverflowing = grid.scrollWidth > grid.clientWidth;
-  
+
   if (isOverflowing) {
     controls.classList.remove('hidden');
     controls.classList.add('flex');
@@ -509,24 +509,61 @@ function updateGalleryControls() {
   }
 }
 
-// Tambahkan event listener scroll pada grid galeri & ulasan
+// Tambahkan event listener scroll pada grid galeri, ulasan, & donasi
 document.addEventListener('DOMContentLoaded', () => {
   const grid = document.getElementById('gallery-grid');
   if (grid) {
     grid.addEventListener('scroll', updateGalleryNavButtons);
   }
-  
+
   const ulasanTrack = document.getElementById('ulasan-track');
   if (ulasanTrack) {
     ulasanTrack.addEventListener('scroll', updateUlasanNavButtons);
     // Jalankan sekali saat load untuk set status tombol awal
     updateUlasanNavButtons();
   }
+
+  const donasiTrack = document.getElementById('donasi-track');
+  if (donasiTrack) {
+    donasiTrack.addEventListener('scroll', updateDonasiNavButtons);
+    updateDonasiNavButtons();
+  }
+
+  const rekeningTrack = document.getElementById('rekening-track');
+  if (rekeningTrack) {
+    rekeningTrack.addEventListener('scroll', updateRekeningNavButtons);
+    updateRekeningNavButtons();
+  }
 });
 
+function updateDonasiNavButtons() {
+  const track = document.getElementById('donasi-track');
+  if (!track) return;
+
+  const prevBtns = [document.getElementById('donasi-prev-btn')];
+  const nextBtns = [document.getElementById('donasi-next-btn')];
+
+  const isAtStart = track.scrollLeft <= 5;
+  const isAtEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+
+  prevBtns.forEach(btn => { if (btn) btn.disabled = isAtStart; });
+  nextBtns.forEach(btn => { if (btn) btn.disabled = isAtEnd; });
+}
+
+function scrollDonasi(direction) {
+  const track = document.getElementById('donasi-track');
+  if (!track) return;
+
+  const scrollAmount = track.clientWidth * 0.8;
+  if (direction === 'next') {
+    track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  } else {
+    track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+  }
+}
 function updateUlasanNavButtons() {
   const track = document.getElementById('ulasan-track');
-  
+
   // Select both desktop and mobile buttons
   const prevBtns = [
     document.getElementById('ulasan-prev-btn'),
@@ -555,6 +592,47 @@ function updateUlasanNavButtons() {
 
 function scrollUlasan(direction) {
   const track = document.getElementById('ulasan-track');
+  if (!track) return;
+
+  const scrollAmount = track.clientWidth * 0.8;
+  if (direction === 'next') {
+    track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  } else {
+    track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+  }
+}
+
+function updateRekeningNavButtons() {
+  const track = document.getElementById('rekening-track');
+  
+  // Select both desktop and mobile buttons
+  const prevBtns = [
+    document.getElementById('rekening-prev-btn'),
+    document.getElementById('rekening-prev-btn-mobile')
+  ];
+  const nextBtns = [
+    document.getElementById('rekening-next-btn'),
+    document.getElementById('rekening-next-btn-mobile')
+  ];
+
+  if (!track) return;
+
+  const isAtStart = track.scrollLeft <= 5;
+  const isAtEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+
+  // Update all prev buttons
+  prevBtns.forEach(btn => {
+    if (btn) btn.disabled = isAtStart;
+  });
+
+  // Update all next buttons
+  nextBtns.forEach(btn => {
+    if (btn) btn.disabled = isAtEnd;
+  });
+}
+
+function scrollRekening(direction) {
+  const track = document.getElementById('rekening-track');
   if (!track) return;
 
   const scrollAmount = track.clientWidth * 0.8;
@@ -596,7 +674,7 @@ function initGlobalEventListeners() {
   document.addEventListener('click', (e) => {
     const menu = document.getElementById('mobile-menu');
     const btn = document.getElementById('mobile-menu-btn');
-    
+
     if (menu && menu.classList.contains('active')) {
       // Jika klik bukan di dalam menu dan bukan di tombol toggle
       if (!menu.contains(e.target) && !btn.contains(e.target)) {
@@ -624,7 +702,7 @@ function initGlobalEventListeners() {
     modalBG.addEventListener('wheel', (e) => {
       if (!modalBG.classList.contains('hidden')) {
         e.preventDefault();
-        
+
         // Deteksi apakah cursor di atas tombol navigasi
         const isOverNext = e.target.closest('#next-btn');
         const isOverPrev = e.target.closest('#prev-btn');
@@ -663,7 +741,7 @@ function initCopyToClipboard() {
     el.addEventListener('click', () => {
       // Prioritaskan data-copy, jika tidak ada gunakan innerText (trimmed)
       const textToCopy = el.getAttribute('data-copy') || el.innerText.trim();
-      
+
       // Gunakan Clipboard API jika tersedia dan dalam secure context
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(textToCopy).then(() => {
@@ -682,16 +760,16 @@ function initCopyToClipboard() {
 function copyFallback(text) {
   const textArea = document.createElement("textarea");
   textArea.value = text;
-  
+
   // Pastikan tidak terlihat tapi tetap bisa difokuskan
   textArea.style.position = "fixed";
   textArea.style.left = "-9999px";
   textArea.style.top = "0";
   document.body.appendChild(textArea);
-  
+
   textArea.focus();
   textArea.select();
-  
+
   try {
     const successful = document.execCommand('copy');
     if (successful) {
@@ -703,7 +781,7 @@ function copyFallback(text) {
     console.error('Fallback copy failed', err);
     showToast('Gagal menyalin teks', true);
   }
-  
+
   document.body.removeChild(textArea);
 }
 
@@ -717,10 +795,9 @@ function showToast(message, isError = false) {
   // Buat elemen toast
   const toast = document.createElement('div');
   toast.id = 'toast-notification';
-  toast.className = `fixed bottom-6 right-6 z-[10000] px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-y-20 opacity-0 ${
-    isError ? 'bg-red-600 text-white' : 'bg-slate-900 text-white'
-  }`;
-  
+  toast.className = `fixed bottom-6 right-6 z-[10000] px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-y-20 opacity-0 ${isError ? 'bg-red-600 text-white' : 'bg-slate-900 text-white'
+    }`;
+
   toast.innerHTML = `
     <i data-lucide="${isError ? 'alert-circle' : 'check-circle-2'}" class="w-5 h-5"></i>
     <span class="font-medium text-sm">${message}</span>
@@ -741,4 +818,38 @@ function showToast(message, isError = false) {
       toast.remove();
     }, 300);
   }, 3000);
+}
+
+// --- 7. DONATION METHOD TOGGLE ---
+function toggleDonationMethod(method) {
+  const transferContent = document.getElementById('method-transfer');
+  const cashContent = document.getElementById('method-cash');
+
+  if (!transferContent || !cashContent) return;
+
+  if (method === 'transfer') {
+    // Hide Cash
+    cashContent.classList.add('opacity-0', 'scale-95');
+    setTimeout(() => {
+      cashContent.classList.add('hidden');
+
+      // Show Transfer
+      transferContent.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        transferContent.classList.remove('opacity-0', 'scale-95');
+      });
+    }, 200);
+  } else {
+    // Hide Transfer
+    transferContent.classList.add('opacity-0', 'scale-95');
+    setTimeout(() => {
+      transferContent.classList.add('hidden');
+
+      // Show Cash
+      cashContent.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cashContent.classList.remove('opacity-0', 'scale-95');
+      });
+    }, 200);
+  }
 }

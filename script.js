@@ -173,7 +173,7 @@ function switchProgram(key) {
     document.getElementById('pg-title').innerText = data.title;
     document.getElementById('pg-desc').innerText = data.desc;
     document.getElementById('pg-image').style.backgroundImage = `url('${data.img}')`;
-    document.getElementById('pg-wa-link').href = `https://wa.me/6285882235171?text=${encodeURIComponent(data.msg)}`;
+    document.getElementById('pg-wa-link').href = `https://wa.me/6285883054074?text=${encodeURIComponent(data.msg)}`;
 
     // Update List
     document.getElementById('pg-list').innerHTML = data.list.map(item => `

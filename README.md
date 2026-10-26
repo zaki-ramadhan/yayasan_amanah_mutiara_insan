@@ -28,7 +28,7 @@ Sebagai bentuk tanggung jawab publik, website ini juga menampilkan legalitas res
 Jl. Bahagia No.8, RT.007/RW.004, Cipondoh Makmur, Kec. Cipondoh, Kota Tangerang, Banten 15148.
 
 **Kontak Resmi:**
-*   WhatsApp: +62 858-8223-5171
+*   WhatsApp: +62 858-8305-4074
 *   Email: foundationyamin@gmail.com
 *   Instagram: @yamin.foundation
 
